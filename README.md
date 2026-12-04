@@ -14,10 +14,10 @@ final one that reads its leading draft back to the user for correction, an idea 
 In the organizers' runs, the first version reaches 65.97% TDS on validation. The final entry, which also fits test
 calls to the program's signature with a wrapper the organizers discourage, reaches 78.07% on validation and 75.43%
 on the hidden test, sixth of 17 ranked entries. In our own runs with GPT-4.1-mini, Gated Read-Back, which reads back
-only on tasks with a signature, is 11.25 TDS points above the first version on HumanEval-style tasks. Under a
-one-question budget, our results suggest that stating what the program does is a stronger question than asking
-where programs differ. However, although no entry ranked above ours asks more than one question, our entry passes
-fewer than half of the validation tasks that hide three or more requirements.
+only on tasks with a signature, is 11.25 TDS points above the first version on HumanEval-style tasks. With one
+question, our results suggest that stating what the program does is a stronger question than asking where programs
+differ on HumanEval-style tasks, though not on MBPP-style ones. However, our entry passes fewer than half of the
+validation tasks that hide three or more requirements.
 
 ## Contents
 
@@ -29,8 +29,9 @@ fewer than half of the validation tasks that hide three or more requirements.
 | `data/final_results_2026-11-22/` | The organizers' hidden-test leaderboard (`private-leaderboard_3611715.csv`), validation leaderboard, and their per-task validation results for our final entry, copied unedited |
 | `data/labels/` | Our hand labels of wins, losses, and failures on validation and held-out training tasks |
 | `competition/` | The run files our numbers come from (`runs/`), and the organizers' task data they need (`data/`, `docs/`), with the organizers' licence |
-| `entry/<version>-<commit>/infogain.py` | The five submitted versions of the entry, as in the paper's Table I |
-| `figures/` | The method picture in Fig. 1 of the paper, and a plot of the paired differences in Table II (the plot is not in the paper) |
+| `entry/<version>-<commit>/infogain.py` | The five submitted versions of the entry, as in the lower row of the paper's Fig. 1 |
+| `leaderboard_correlation.py` | TDS against nDCG across the 17 ranked hidden-test entries (Sec. V-A); needs numpy |
+| `figures/` | The upper part of the paper's Fig. 1 (`fig1_method_example.pdf`), and a plot of the paired differences in Table II (`fig2_gain.pdf`, not in the paper) |
 
 ## Reproducing the numbers
 
@@ -55,8 +56,9 @@ problems (4,000 resamples, seed 7).
 
 | Paper | Key |
 |---|---|
-| Abstract, Table I, Sec. IV: organizer scores of our five versions (65.97 ... 78.07) | `official` (pr 12, by commit) |
+| Abstract, Fig. 1 (bottom), Sec. IV: organizer scores of our five versions (65.97 ... 78.07) | `official` (pr 12, by commit) |
 | Abstract, Table I, Sec. V-A: hidden-test TDS, rank, 17 ranked of 24, Pass@1, nDCG | `hidden_test`, `derived.hidden_*` |
+| Sec. V-A: rho = -0.57, exact p = 0.018, mean nDCG 8.9% vs 24.7% | printed by `leaderboard_correlation.py` |
 | Abstract: 11.25 points on HumanEval | `val_paired` "v14b-v9 HumanEval" |
 | Abstract, Sec. VI: pass rates by number of hidden requirements | `final_entry.val_ours.by_hidden`; organizers' run: `derived.organizers_brb_pass_hiding_3_plus` |
 | Sec. II: 314 tasks with a signature, 192 hiding nothing | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden` |
