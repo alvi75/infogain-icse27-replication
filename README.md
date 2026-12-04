@@ -31,7 +31,7 @@ validation tasks that hide three or more requirements.
 | `competition/` | The run files our numbers come from (`runs/`), and the organizers' task data they need (`data/`, `docs/`), with the organizers' licence |
 | `entry/<version>-<commit>/infogain.py` | The five submitted versions of the entry, as in the lower row of the paper's Fig. 1 |
 | `leaderboard_correlation.py` | TDS against nDCG across the 17 ranked hidden-test entries (Sec. V-A); needs numpy |
-| `figures/` | The upper part of the paper's Fig. 1 (`fig1_method_example.pdf`), and a plot of the paired differences in Table II (`fig2_gain.pdf`, not in the paper) |
+| `figures/` | The paper's Fig. 1 (`fig1_method_example.pdf`), and a plot of the paired differences in Table II (`fig2_gain.pdf`, not in the paper) |
 
 ## Reproducing the numbers
 
