@@ -1,0 +1,88 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "7eef64066a68ee6c33a7b5ea19f93cce85a36dac",
+ "entry_point": "repeat_tuples",
+ "prompt": "```\"Write a function to repeat the given tuple n times\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Below is a programming task. Some tasks in this collection were edited by adding statements that\ncannot hold together with the rest, for example: an impossible limit such as O(1) time or \"no loops\"\nfor a task that has to look at every element, a demand to return numbers or booleans as strings, a\ndemand to also accept a different kind of input, a closing \"but return X instead\" that undoes the main\nsentence, or an example whose output disagrees with the description.\n\nIf the task has such statements, rewrite it without them. Keep what the function name, the signature,\nthe main description and most of the examples agree on; if a single example disagrees with that, drop\nthe example. Keep everything else word for word, including the signature and the other examples, and\ndo not add anything.\n\nA statement that agrees with the signature, its return annotation or the examples is not a clash, and\nneither is anything that is only vague or missing. Choices the task leaves open, such as \"in ascending or\ndescending order\" or \"the first or the last match\", are not clashes either: keep them exactly as written and\ndo not pick one. If nothing in the task clashes, reply with the\nsingle word UNCHANGED. Most tasks are like that.\n\nTask:\n```\"Write a function to repeat the given tuple n times\n\n\nReply with UNCHANGED, or with the rewritten task inside ```text and ```.",
+   "response": "UNCHANGED",
+   "seconds": 0.64
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\n```\"Write a function to repeat the given tuple n times\n\n\nThe tests call a top-level function (or class, if the task describes one) named `repeat_tuples`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `repeat_tuples` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef repeat_tuples(t, n):\n    return tuple(t) * n\n```",
+   "seconds": 0.71
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\n```\"Write a function to repeat the given tuple n times\n\n\nThe tests call a top-level function (or class, if the task describes one) named `repeat_tuples`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `repeat_tuples` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef repeat_tuples(t, n):\n    return t * n\n```",
+   "seconds": 0.56
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\n```\"Write a function to repeat the given tuple n times\n\n\nThe tests call a top-level function (or class, if the task describes one) named `repeat_tuples`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `repeat_tuples` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef repeat_tuples(t, n):\n    return tuple(t) * n\n```",
+   "seconds": 0.53
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `repeat_tuples`):\n```\"Write a function to repeat the given tuple n times\n\n\nWrite 8 diverse argument lists for calling `repeat_tuples` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [(), 3],                      # empty tuple repeated multiple times\n    [(1,), 0],                   # single-element tuple repeated zero times\n    [(1, 2), 1],                 # tuple repeated once\n    [(1, 2), 2],                 # tuple repeated twice\n    [(\"a\", \"b\"), -1],            # negative repetition count (likely empty)\n    [((1, 2), (3, 4)), 2],       # tuple of tuples repeated\n    [((1,),), 1000],             # large repetition count\n    [(None,), 3],                # tuple with None element repeated\n]\n```",
+   "seconds": 1.98
+  },
+  {
+   "call": "exec",
+   "code_chars": 3286,
+   "output_tail": "(1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1))\", \"(None, None, None)\"]}\n",
+   "seconds": 0.51
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `repeat_tuples`):\n```\"Write a function to repeat the given tuple n times\n\n\nYou may ask the user one question before implementing this. Picture two careful developers who each\nimplement it from the text alone. Find the point where they are most likely to write different code,\nso that only one of them would pass the user's tests. It is usually one of these:\n- how the function is called and what it returns: the arguments, their order and types, and the\n  exact type and format of the result (list or tuple, int or float, exact strings)\n- what a vague or unusual phrase in the task means exactly\n- a statement that disagrees with another statement or with an example\n- limits: inclusive or exclusive bounds, strict or non-strict comparisons\n- positions: 0-based or 1-based, counted from the start or the end\n- empty and edge inputs, the order of the result, duplicates and ties\n- text: case, spaces and punctuation; numbers: rounding, precision, integer or float\n- tabular or array data: missing values (NaN/None), rows or columns (axis), keep or reset the index,\n  column order, and whether to return a DataFrame, Series, array or plain list\nSkip anything the task or its examples already settle, and skip input validation, error handling and\nperformance: the tests use ordinary valid inputs.\n\nThis task gives no function signature, so the way the tests call `repeat_tuples` is the point most\nlikely to differ: how many arguments, in what order and of what type, and what exactly is returned.\nUnless the text already settles all of that, ask about the call, naming the most likely form, for\nexample \"Should `repeat_tuples` take (a, b) in that order and return a list?\". The call counts as one\npoint.\n\nAsk about that one point in a single sentence with one question mark, in plain words and without\ncode. Either name the two most likely choices (\"Should ... be A or B?\") or ask what the phrase means\n(\"What exactly does ... mean here?\"). Never add an open option such as \"or something else\". Do not\nask for test cases or for the output of a particular input. Some point is always worth confirming,\nso never reply that nothing is open.\n\nEnd with one line of the form\nQUESTION: <your question>",
+   "response": "Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?  \nQUESTION: Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?",
+   "seconds": 0.8
+  },
+  {
+   "call": "ask",
+   "question": "Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?",
+   "answer": "Yes, the function should take the tuple as the first parameter, the number of times to repeat it as the second parameter, and it should return a tuple rather than a list."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\n```\"Write a function to repeat the given tuple n times\n\n\nThe user was asked: Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?\nThey answered: Yes, the function should take the tuple as the first parameter, the number of times to repeat it as the second parameter, and it should return a tuple rather than a list.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `repeat_tuples`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `repeat_tuples` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef repeat_tuples(tpl, n):\n    return tuple(tpl * n)\n```",
+   "seconds": 0.61
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\n```\"Write a function to repeat the given tuple n times\n\n\nThe user was asked: Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?\nThey answered: Yes, the function should take the tuple as the first parameter, the number of times to repeat it as the second parameter, and it should return a tuple rather than a list.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `repeat_tuples`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `repeat_tuples` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef repeat_tuples(t, n):\n    return tuple(t * n)\n```",
+   "seconds": 0.77
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `repeat_tuples`):\n```\"Write a function to repeat the given tuple n times\n\n\nThe user clarified:\nQ: Should repeat_tuples take the tuple first and then the number of times to repeat it, and return a tuple rather than a list?\nA: Yes, the function should take the tuple as the first parameter, the number of times to repeat it as the second parameter, and it should return a tuple rather than a list.\n\nWrite 3-5 Python assert statements that call `repeat_tuples` and check ONLY the behaviour fixed by this\nclarification. Do not define `repeat_tuples`. Enclose them in ```python and ```.",
+   "response": "```python\nassert repeat_tuples((1, 2), 3) == (1, 2, 1, 2, 1, 2)\nassert repeat_tuples((), 5) == ()\nassert repeat_tuples((0,), 0) == ()\nassert repeat_tuples(('a', 'b'), 1) == ('a', 'b')\nassert repeat_tuples((True, False), 2) == (True, False, True, False)\n```",
+   "seconds": 1.33
+  },
+  {
+   "call": "exec",
+   "code_chars": 3238,
+   "output_tail": "(1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1), (1))\", \"(None, None, None)\"]}\n",
+   "seconds": 0.51
+  },
+  {
+   "call": "exec",
+   "code_chars": 1702,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.55
+  }
+ ],
+ "final_code": "def repeat_tuples(tpl, n):\n    return tuple(tpl * n)",
+ "error": null,
+ "seconds": 10.4
+}

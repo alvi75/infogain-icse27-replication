@@ -1,0 +1,88 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "b24e34b626db2a3a648dcbd1508cb906b92dc212",
+ "entry_point": "sort_sublists",
+ "prompt": "Write a function to sort each sublist of strings in a given list of lists.\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Below is a programming task. Some tasks in this collection were edited by adding statements that\ncannot hold together with the rest, for example: an impossible limit such as O(1) time or \"no loops\"\nfor a task that has to look at every element, a demand to return numbers or booleans as strings, a\ndemand to also accept a different kind of input, a closing \"but return X instead\" that undoes the main\nsentence, or an example whose output disagrees with the description.\n\nIf the task has such statements, rewrite it without them. Keep what the function name, the signature,\nthe main description and most of the examples agree on; if a single example disagrees with that, drop\nthe example. Keep everything else word for word, including the signature and the other examples, and\ndo not add anything.\n\nA statement that agrees with the signature, its return annotation or the examples is not a clash, and\nneither is anything that is only vague or missing. Choices the task leaves open, such as \"in ascending or\ndescending order\" or \"the first or the last match\", are not clashes either: keep them exactly as written and\ndo not pick one. If nothing in the task clashes, reply with the\nsingle word UNCHANGED. Most tasks are like that.\n\nTask:\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nReply with UNCHANGED, or with the rewritten task inside ```text and ```.",
+   "response": "UNCHANGED",
+   "seconds": 0.77
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `sort_sublists`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sort_sublists` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```",
+   "seconds": 0.58
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `sort_sublists`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sort_sublists` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```",
+   "seconds": 0.7
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `sort_sublists`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sort_sublists` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```",
+   "seconds": 0.7
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sort_sublists`):\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nWrite 8 diverse argument lists for calling `sort_sublists` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [[]],                                  # empty list of sublists\n    [[\"a\", \"c\", \"b\"]],                     # single sublist with multiple strings\n    [[\"banana\"], [\"apple\"]],               # multiple sublists each with one string\n    [[\"Dog\", \"cat\", \"bird\"]],              # case sensitivity test\n    [[\"1\", \"10\", \"2\"]],                    # numeric strings to test lex sorting\n    [[\"\"], [\"a\", \"\"]],                     # empty string elements included\n    [[\"a b\", \"a  b\", \"a  a\"]],             # strings with spaces and different spacing\n    [[\"apple\", \"Apple\"], [\"Banana\", \"banana\"]]  # mixed case multiple sublists\n]\n```",
+   "seconds": 1.44
+  },
+  {
+   "call": "exec",
+   "code_chars": 3430,
+   "output_tail": "'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\"]}\n__RESULT__{\"c0\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\"], \"c1\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\"], \"c2\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\"], \"c1\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\"], \"c2\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\"]}\n__RESULT__{\"c0\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\", \"ERR:TypeError\"], \"c1\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\", \"ERR:TypeError\"], \"c2\": [\"[]\", \"[['a'], ['c'], ['b']]\", \"ERR:TypeError\", \"[['D', 'g', 'o'], ['a', 'c', 't'], ['b', 'd', 'i', 'r']]\", \"[['1'], ['0', '1'], ['2']]\", \"ERR:TypeError\", \"[[' ', 'a', 'b'], [' ', ' ', 'a', 'b'], [' ', ' ', 'a', 'a']]\", \"ERR:TypeError\"]}\n",
+   "seconds": 0.59
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `sort_sublists`):\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nYou may ask the user one question before implementing this. Picture two careful developers who each\nimplement it from the text alone. Find the point where they are most likely to write different code,\nso that only one of them would pass the user's tests. It is usually one of these:\n- how the function is called and what it returns: the arguments, their order and types, and the\n  exact type and format of the result (list or tuple, int or float, exact strings)\n- what a vague or unusual phrase in the task means exactly\n- a statement that disagrees with another statement or with an example\n- limits: inclusive or exclusive bounds, strict or non-strict comparisons\n- positions: 0-based or 1-based, counted from the start or the end\n- empty and edge inputs, the order of the result, duplicates and ties\n- text: case, spaces and punctuation; numbers: rounding, precision, integer or float\n- tabular or array data: missing values (NaN/None), rows or columns (axis), keep or reset the index,\n  column order, and whether to return a DataFrame, Series, array or plain list\nSkip anything the task or its examples already settle, and skip input validation, error handling and\nperformance: the tests use ordinary valid inputs.\n\nThis task gives no function signature, so the way the tests call `sort_sublists` is the point most\nlikely to differ: how many arguments, in what order and of what type, and what exactly is returned.\nUnless the text already settles all of that, ask about the call, naming the most likely form, for\nexample \"Should `sort_sublists` take (a, b) in that order and return a list?\". The call counts as one\npoint.\n\nAsk about that one point in a single sentence with one question mark, in plain words and without\ncode. Either name the two most likely choices (\"Should ... be A or B?\") or ask what the phrase means\n(\"What exactly does ... mean here?\"). Never add an open option such as \"or something else\". Do not\nask for test cases or for the output of a particular input. Some point is always worth confirming,\nso never reply that nothing is open.\n\nEnd with one line of the form\nQUESTION: <your question>",
+   "response": "Should the function sort_sublists take a single list of lists as input and return a new list of lists with each sublist sorted, or should it sort the sublists in place and return nothing? \n\nQUESTION: Should sort_sublists take one argument (a list of lists) and return a new list of lists with sorted sublists, or should it modify the input list in place and return nothing?",
+   "seconds": 1.11
+  },
+  {
+   "call": "ask",
+   "question": "Should sort_sublists take one argument (a list of lists) and return a new list of lists with sorted sublists, or should it modify the input list in place and return nothing?",
+   "answer": "The function should modify the input list in place and return nothing."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe user was asked: Should sort_sublists take one argument (a list of lists) and return a new list of lists with sorted sublists, or should it modify the input list in place and return nothing?\nThey answered: The function should modify the input list in place and return nothing.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sort_sublists`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sort_sublists` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()\n```",
+   "seconds": 0.55
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe user was asked: Should sort_sublists take one argument (a list of lists) and return a new list of lists with sorted sublists, or should it modify the input list in place and return nothing?\nThey answered: The function should modify the input list in place and return nothing.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sort_sublists`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sort_sublists` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()\n```",
+   "seconds": 0.6
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sort_sublists`):\nWrite a function to sort each sublist of strings in a given list of lists.\n\n\nThe user clarified:\nQ: Should sort_sublists take one argument (a list of lists) and return a new list of lists with sorted sublists, or should it modify the input list in place and return nothing?\nA: The function should modify the input list in place and return nothing.\n\nWrite 3-5 Python assert statements that call `sort_sublists` and check ONLY the behaviour fixed by this\nclarification. Do not define `sort_sublists`. Enclose them in ```python and ```.",
+   "response": "```python\nlst1 = [['c', 'a', 'b'], ['d', 'f', 'e']]\nsort_sublists(lst1)\nassert lst1 == [['a', 'b', 'c'], ['d', 'e', 'f']]\n\nlst2 = [['apple', 'banana'], ['pear', 'grape', 'orange']]\nsort_sublists(lst2)\nassert lst2 == [['apple', 'banana'], ['grape', 'orange', 'pear']]\n\nlst3 = [[], ['z', 'x', 'y']]\nsort_sublists(lst3)\nassert lst3 == [[], ['x', 'y', 'z']]\n\nlst4 = [['single']]\nsort_sublists(lst4)\nassert lst4 == [['single']]\n\nlst5 = []\nsort_sublists(lst5)\nassert lst5 == []\n```",
+   "seconds": 1.82
+  },
+  {
+   "call": "exec",
+   "code_chars": 3348,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"None\"], \"c1\": [\"None\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\"], \"c1\": [\"None\", \"ERR:AttributeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\"]}\n__RESULT__{\"c0\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:TypeError\"], \"c1\": [\"None\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:AttributeError\", \"ERR:TypeError\", \"ERR:AttributeError\", \"ERR:TypeError\"]}\n",
+   "seconds": 0.53
+  },
+  {
+   "call": "exec",
+   "code_chars": 3045,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.76
+  }
+ ],
+ "final_code": "def sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()",
+ "error": null,
+ "seconds": 10.8
+}

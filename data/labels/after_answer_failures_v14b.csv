@@ -1,0 +1,308 @@
+set,idx,task_id,reliable_replay,path,no_probes,error,pool_pass,class,chosen_asserts,yes,adapt_flip,alias_flip
+val,22,HumanEval/115,1,answer,1,"AssertionError: Failed for inputs '[[[1, 1, 1, 1], [1, 1, 1,",ffPff,draft_lost,5/5,0,0,0
+val,25,HumanEval/131,1,answer,0,"AssertionError: Failed for inputs '[5014]': Expected '5', bu",PPPff,draft_lost,4/5,0,0,0
+val,28,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,3/5,0,0,0
+val,36,HumanEval/36,0,answer,0,"AssertionError: Failed for inputs '[50]': Expected '0', but ",,unreliable,,,0,0
+val,39,HumanEval/50,1,answer,0,AssertionError: Failed for inputs '['encoded message with sh,ffPff,draft_lost,5/5,0,0,0
+val,40,HumanEval/57,1,answer,0,"AssertionError: Failed for inputs '[[4, 1, 1, 0]]': Expected",fffff,nothing_passes,5/5,0,0,0
+val,42,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[100, 2]': Expected '001'",PfffP,final_lost,4/4,0,0,0
+val,50,HumanEval/98,1,answer,0,AssertionError: Failed for inputs '['AbCdEfGhIjKlMnOpQrStUvW,fffff,nothing_passes,5/5,0,0,0
+val,58,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,2/4,0,0,0
+val,59,HumanEval/161,0,answer,0,AssertionError: Failed for inputs '['1234']': Expected '4321,,unreliable,,,0,0
+val,82,HumanEval/115,1,answer,1,"AssertionError: Failed for inputs '[[[1, 1, 1, 1], [1, 1, 1,",fPfff,draft_lost,5/5,1,0,0
+val,88,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,5/5,0,0,0
+val,122,HumanEval/15,0,answer,0,"AssertionError: Failed for inputs '[0]': Expected '0', but g",,unreliable,,,0,0
+val,127,HumanEval/40,1,answer,0,"AssertionError: Failed for inputs '[[1, 3, 5, 0]]': Expected",PfPff,draft_lost,5/5,0,0,0
+val,131,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[97, 8]': Expected '79', ",fffff,nothing_passes,5/5,0,0,0
+val,133,HumanEval/69,1,answer,0,"AssertionError: Failed for inputs '[[3, 3]]': Expected '-1',",fffff,nothing_passes,5/5,0,0,0
+val,141,HumanEval/115,1,answer,0,"AssertionError: Failed for inputs '[[[0, 0, 1, 0], [0, 1, 0,",fffff,nothing_passes,5/5,0,0,0
+val,143,HumanEval/120,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, 3, -23, 243, -400",PPPff,draft_lost,5/5,0,0,0
+val,147,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,4/5,1,0,0
+val,148,HumanEval/161,1,answer,0,AssertionError: Failed for inputs '['1234']': Expected '4321,fffff,nothing_passes,0/5,0,0,0
+val,154,HumanEval/22,1,answer,0,"AssertionError: Failed for inputs '[[True, False, None, 0, -",fffff,nothing_passes,4/5,0,0,0
+val,160,HumanEval/60,1,answer,0,"AssertionError: Failed for inputs '[1]': Expected '1', but g",fffff,nothing_passes,5/5,0,0,0
+val,161,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[100, 2]': Expected '001'",PPPPf,final_lost,4/4,0,0,0
+val,167,HumanEval/82,1,answer,0,"AssertionError: Failed for inputs '['M']': Expected 'False',",PPPff,draft_lost,5/5,0,0,0
+val,168,HumanEval/86,1,answer,0,AssertionError: Failed for inputs '['\n\n123 456\n789\n']': ,PfPfP,final_lost,4/5,0,0,0
+val,177,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,4/5,1,0,0
+val,181,HumanEval/6,1,answer,0,AssertionError: Failed for inputs '['(())(()())']': Expected,PPPfP,final_lost,5/5,1,0,0
+val,184,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[97, 8]': Expected '79', ",fffff,nothing_passes,5/5,0,0,0
+val,187,HumanEval/117,1,answer,0,AssertionError: Failed for inputs '['Mary had a little lamb',fffff,nothing_passes,5/5,0,0,0
+val,212,HumanEval/115,1,answer,1,"AssertionError: Failed for inputs '[[[1, 1, 1, 1], [1, 1, 1,",fffff,nothing_passes,5/5,1,0,0
+val,220,HumanEval/3,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, -4, 5, 6]]': Expe",PPPff,draft_lost,5/5,0,0,0
+val,232,HumanEval/65,1,answer,0,TypeError: object of type 'int' has no len(),fffff,nothing_passes,5/5,1,0,0
+val,240,HumanEval/98,1,answer,0,"AssertionError: Failed for inputs '['dBBE']': Expected '0', ",fffff,nothing_passes,3/5,1,0,0
+val,249,HumanEval/161,1,answer,0,AssertionError: Failed for inputs '['1234']': Expected '4321,fffff,nothing_passes,5/5,1,0,0
+val,250,HumanEval/3,1,answer,0,AttributeError: 'int' object has no attribute 'lower',ffPff,draft_lost,5/5,1,0,0
+val,253,HumanEval/15,0,answer,0,"AssertionError: Failed for inputs '[3]': Expected '0 1 2 3',",,unreliable,,,0,0
+val,254,HumanEval/17,1,answer,0,AssertionError: Failed for inputs '['o o o o']': Expected '[,fffff,nothing_passes,1/5,0,0,0
+val,255,HumanEval/22,1,answer,0,"AssertionError: Failed for inputs '[[True, False, None, 0, -",fffff,nothing_passes,4/5,1,0,0
+val,262,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[97, 8]': Expected '79', ",fffff,nothing_passes,5/5,1,0,0
+val,263,HumanEval/66,1,nonanswer,0,AssertionError: Failed for inputs '['abAB']': Expected '131',,nonanswer,,,0,0
+val,265,HumanEval/72,1,answer,0,AttributeError: 'list' object has no attribute 'get',fffff,nothing_passes,5/5,1,0,0
+val,269,HumanEval/86,1,answer,0,AssertionError: Failed for inputs '['\n\n123 456\n789\n']': ,ffffP,final_lost,5/5,1,0,0
+val,272,HumanEval/115,1,answer,1,"AssertionError: Failed for inputs '[[[0, 0, 1, 0], [0, 1, 0,",fffff,nothing_passes,4/4,1,0,0
+val,278,HumanEval/145,1,answer,0,"AssertionError: Failed for inputs '[[1, 11, -1, -11, -12]]':",fffff,nothing_passes,3/5,1,0,0
+val,287,HumanEval/22,1,answer,1,"AssertionError: Failed for inputs '[[True, False, None, 0, -",ffPff,draft_lost,4/5,0,0,0
+val,294,HumanEval/65,1,answer,0,"AssertionError: Failed for inputs '[97, 8]': Expected '79', ",fffff,nothing_passes,4/4,0,0,0
+val,302,HumanEval/98,1,answer,0,"AssertionError: Failed for inputs '['dBBE']': Expected '0', ",fffff,nothing_passes,2/5,0,0,0
+val,316,HumanEval/17,1,answer,0,AssertionError: Failed for inputs '['.| .| .| .|']': Expecte,fffff,nothing_passes,5/5,0,0,0
+val,329,HumanEval/74,1,answer,1,"AssertionError: Failed for inputs '[['hi', 'admin'], ['hi', ",fffff,nothing_passes,4/5,0,0,0
+val,341,HumanEval/161,1,answer,0,AssertionError: Failed for inputs '['1234']': Expected '4321,fffff,nothing_passes,5/5,0,0,0
+val,353,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,355,Mbpp/95,1,answer,0,"AssertionError: Failed for inputs '[[[1, 2], [1, 2, 3], [1, ",fffff,nothing_passes,5/5,0,0,0
+val,357,Mbpp/104,1,answer,0,"AssertionError: Failed for inputs '[[['green', 'orange'], ['",PPPff,draft_lost,5/5,0,0,0
+val,358,Mbpp/105,1,answer,0,"AssertionError: Failed for inputs '[[True, False, True]]': E",fffff,nothing_passes,5/5,1,0,0
+val,360,Mbpp/160,1,answer,1,"AssertionError: Failed for inputs '[2, 3, 7]': Expected '(2,",fffff,nothing_passes,5/5,0,0,0
+val,366,Mbpp/239,0,nonanswer,1,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",,unreliable,,,0,0
+val,377,Mbpp/371,1,answer,0,AssertionError,fffff,nothing_passes,2/5,0,0,0
+val,378,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,4/4,0,0,0
+val,379,Mbpp/380,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,381,Mbpp/390,1,nonanswer,0,"TypeError: can only concatenate list (not ""str"") to list",,nonanswer,,,0,0
+val,383,Mbpp/465,1,answer,0,"AssertionError: Failed for inputs '[{'a': {'b': None, 'c': '",fffff,nothing_passes,4/5,0,0,0
+val,384,Mbpp/471,1,answer,0,TypeError: find_remainder() missing 1 required positional ar,PPPff,draft_lost,5/5,0,0,0
+val,390,Mbpp/644,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, 3, 4, 5, 6], 4]':",Pffff,draft_lost,4/4,0,0,0
+val,391,Mbpp/651,1,nonanswer,0,AssertionError,,nonanswer,,,0,0
+val,395,Mbpp/719,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,396,Mbpp/722,1,answer,0,TypeError: filter_data() takes 1 positional argument but 3 w,fffff,nothing_passes,4/4,0,0,0
+val,397,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['MyNameIsAIAndIAmHereToH,fffff,nothing_passes,2/5,0,0,0
+val,407,Mbpp/907,0,answer,0,AssertionError,,unreliable,,,0,0
+val,413,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,417,Mbpp/104,1,answer,0,"AssertionError: Failed for inputs '[[['green', 'orange'], ['",PPPff,draft_lost,5/5,0,0,0
+val,420,Mbpp/160,1,answer,0,"AssertionError: Failed for inputs '[2, 3, 7]': Expected '(2,",fffff,nothing_passes,1/5,0,0,0
+val,432,Mbpp/345,1,answer,0,AssertionError,PPPff,draft_lost,4/5,1,0,0
+val,436,Mbpp/368,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,437,Mbpp/371,1,answer,0,TypeError: smallest_missing() takes 1 positional argument bu,fffff,nothing_passes,5/5,0,1,0
+val,438,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,439,Mbpp/380,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,441,Mbpp/390,1,answer,0,"TypeError: can only concatenate str (not ""int"") to str",fffff,nothing_passes,5/5,0,0,0
+val,447,Mbpp/592,1,answer,0,"AssertionError: Failed for inputs '[3]': Expected '15', but ",fffff,nothing_passes,5/5,0,0,0
+val,448,Mbpp/619,1,answer,0,TypeError: move_num() missing 1 required positional argument,fPPff,draft_lost,1/5,0,0,0
+val,451,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,456,Mbpp/722,1,answer,0,TypeError: filter_data() takes 2 positional arguments but 3 ,fffff,nothing_passes,0/5,0,0,0
+val,457,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['PythonProgrammingExampl,fffff,nothing_passes,5/5,0,0,0
+val,466,Mbpp/888,1,answer,0,TypeError: substract_elements() takes 1 positional argument ,fffff,nothing_passes,1/5,0,0,0
+val,467,Mbpp/907,1,answer,0,AssertionError,fffff,nothing_passes,3/5,1,0,0
+val,469,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,471,Mbpp/47,1,answer,0,AssertionError,fffff,nothing_passes,2/5,1,0,0
+val,473,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,478,Mbpp/105,1,answer,0,"AssertionError: Failed for inputs '[[False, False]]': Expect",fffff,nothing_passes,2/5,0,0,0
+val,479,Mbpp/128,1,answer,0,TypeError: long_words() missing 1 required positional argume,fffff,nothing_passes,0/4,0,0,0
+val,483,Mbpp/215,1,answer,0,TypeError: cannot unpack non-iterable int object,fffff,nothing_passes,1/5,0,0,0
+val,486,Mbpp/239,1,answer,0,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",fffff,nothing_passes,5/5,0,0,0
+val,487,Mbpp/271,1,answer,0,"AssertionError: Failed for inputs '[2]': Expected '1056', bu",fffff,nothing_passes,5/5,1,0,0
+val,489,Mbpp/285,1,answer,0,AssertionError: Failed for inputs '['ac']': Expected 'False',fffff,nothing_passes,4/5,0,0,0
+val,491,Mbpp/301,1,answer,0,"AssertionError: Failed for inputs '[{'1': None, '2': {'3': [",fffff,nothing_passes,5/5,0,0,0
+val,497,Mbpp/371,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,498,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,501,Mbpp/390,1,answer,0,TypeError: not all arguments converted during string formatt,fffff,nothing_passes,1/4,1,0,0
+val,502,Mbpp/433,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,5/5,0,0,0
+val,507,Mbpp/592,1,answer,0,"AssertionError: Failed for inputs '[3]': Expected '15', but ",fffff,nothing_passes,4/5,0,0,0
+val,511,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,2/5,0,0,0
+val,516,Mbpp/722,1,answer,0,AttributeError: 'tuple' object has no attribute 'get',fffff,nothing_passes,5/5,0,0,0
+val,517,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['MyNameIsAIAndIAmHereToH,fffff,nothing_passes,3/5,0,0,0
+val,525,Mbpp/883,1,answer,0,TypeError: div_of_nums() takes 1 positional argument but 3 w,fffff,nothing_passes,5/5,0,0,0
+val,529,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,4/5,1,0,0
+val,533,Mbpp/81,1,nonanswer,0,AssertionError,,nonanswer,,,0,0
+val,537,Mbpp/104,1,answer,0,"AssertionError: Failed for inputs '[[['green', 'orange'], ['",PPPff,draft_lost,5/5,0,0,0
+val,539,Mbpp/128,1,answer,1,TypeError: 'int' object is not iterable,fffff,nothing_passes,4/5,1,0,0
+val,540,Mbpp/160,1,answer,0,"AssertionError: Failed for inputs '[2, 3, 7]': Expected '(2,",fffff,nothing_passes,5/5,1,0,0
+val,546,Mbpp/239,1,answer,0,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",fffff,nothing_passes,5/5,0,0,0
+val,549,Mbpp/285,1,answer,0,AssertionError: Failed for inputs '['ac']': Expected 'False',PPPff,draft_lost,4/5,0,0,0
+val,556,Mbpp/368,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,557,Mbpp/371,1,answer,0,TypeError: smallest_missing() takes 1 positional argument bu,fffff,nothing_passes,5/5,0,1,0
+val,558,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,561,Mbpp/390,1,answer,0,"TypeError: can only concatenate str (not ""int"") to str",fffff,nothing_passes,4/4,0,0,0
+val,563,Mbpp/465,1,answer,0,"AssertionError: Failed for inputs '[{'a': {'b': None, 'c': '",fffff,nothing_passes,5/5,0,0,0
+val,568,Mbpp/619,1,answer,0,TypeError: move_num() missing 1 required positional argument,PPPff,draft_lost,3/5,1,0,0
+val,571,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,4/5,1,0,0
+val,575,Mbpp/719,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,576,Mbpp/722,1,answer,0,AttributeError: 'tuple' object has no attribute 'get',fffff,nothing_passes,5/5,1,0,0
+val,577,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['MyNameIsAIAndIAmHereToH,fffff,nothing_passes,4/5,0,0,0
+val,581,Mbpp/850,1,answer,0,TypeError: is_triangleexists() takes 1 positional argument b,fffff,nothing_passes,3/5,0,1,0
+val,587,Mbpp/907,0,answer,0,AssertionError,,unreliable,,,0,0
+val,589,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,591,Mbpp/47,1,answer,0,AssertionError,fffff,nothing_passes,4/5,0,0,0
+val,593,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,600,Mbpp/160,1,answer,0,"AssertionError: Failed for inputs '[2, 3, 7]': Expected '(2,",fffff,nothing_passes,3/4,0,0,0
+val,603,Mbpp/215,1,answer,0,TypeError: can't multiply sequence by non-int of type 'list',fffff,nothing_passes,2/5,1,0,0
+val,606,Mbpp/239,1,answer,0,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",fffff,nothing_passes,4/5,0,0,0
+val,607,Mbpp/271,1,answer,0,TypeError: even_Power_Sum() missing 1 required positional ar,fffff,nothing_passes,0/5,0,0,0
+val,608,Mbpp/274,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,5/5,0,0,0
+val,609,Mbpp/285,1,answer,0,TypeError: text_match_two_three() missing 1 required positio,fffff,nothing_passes,4/4,0,0,0
+val,619,Mbpp/380,1,answer,0,AssertionError,fffff,nothing_passes,3/5,0,0,0
+val,622,Mbpp/433,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,4/4,0,1,0
+val,624,Mbpp/471,1,answer,0,TypeError: find_remainder() missing 1 required positional ar,PPPff,draft_lost,5/5,0,0,0
+val,628,Mbpp/619,1,nonanswer,0,TypeError: move_num() missing 1 required positional argument,,nonanswer,,,0,0
+val,629,Mbpp/634,1,answer,0,TypeError: even_Power_Sum() missing 1 required positional ar,fffff,nothing_passes,5/5,0,0,0
+val,631,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,634,Mbpp/715,1,answer,0,"ValueError: invalid literal for int() with base 10: '1,'",fffff,nothing_passes,5/5,0,0,0
+val,635,Mbpp/719,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,637,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['MyNameIsAIAndIAmHereToH,fffff,nothing_passes,5/5,0,0,0
+val,646,Mbpp/888,1,answer,0,TypeError: unsupported operand type(s) for -: 'tuple' and 't,fffff,nothing_passes,5/5,1,0,0
+val,649,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,653,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,655,Mbpp/95,1,answer,0,TypeError: object of type 'int' has no len(),fffff,nothing_passes,5/5,0,0,0
+val,659,Mbpp/128,0,answer,0,TypeError: 'int' object is not iterable,,unreliable,,,0,0
+val,663,Mbpp/215,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,666,Mbpp/239,1,answer,0,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",fffff,nothing_passes,5/5,1,0,0
+val,669,Mbpp/285,1,nonanswer,0,AssertionError: Failed for inputs '['ac']': Expected 'False',,nonanswer,,,0,0
+val,676,Mbpp/368,1,answer,0,AssertionError,ffffP,final_lost,5/5,0,0,0
+val,677,Mbpp/371,1,answer,0,TypeError: smallest_missing() takes 1 positional argument bu,fffff,nothing_passes,5/5,0,1,0
+val,678,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,4/4,0,0,0
+val,679,Mbpp/380,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,681,Mbpp/390,1,answer,0,"TypeError: can only concatenate str (not ""int"") to str",fffff,nothing_passes,4/4,0,0,0
+val,682,Mbpp/433,1,nonanswer,0,TypeError: check_greater() takes 1 positional argument but 2,,nonanswer,,,0,0
+val,685,Mbpp/550,1,answer,0,TypeError: find_Max() takes 1 positional argument but 3 were,fffff,nothing_passes,5/5,0,0,0
+val,687,Mbpp/592,1,answer,0,"AssertionError: Failed for inputs '[3]': Expected '15', but ",fffff,nothing_passes,3/3,0,0,0
+val,688,Mbpp/619,1,nonanswer,0,TypeError: move_num() missing 1 required positional argument,,nonanswer,,,0,0
+val,689,Mbpp/634,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,0/4,0,0,0
+val,691,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,695,Mbpp/719,1,answer,0,AssertionError,fffff,nothing_passes,2/2,0,0,0
+val,696,Mbpp/722,1,answer,0,IndexError: tuple index out of range,fffff,nothing_passes,0/5,0,0,0
+val,697,Mbpp/748,0,answer,0,AssertionError: Failed for inputs '['Python']': Expected 'Py,,unreliable,,,0,0
+val,698,Mbpp/782,1,answer,0,NameError: name 'odd_length_sum' is not defined. Did you mea,fffff,nothing_passes,2/5,1,1,1
+val,699,Mbpp/792,1,answer,0,"AssertionError: Failed for inputs '[[2, 3, [4, [5, [6, [7, [",fffff,nothing_passes,5/5,0,0,0
+val,700,Mbpp/827,1,answer,0,TypeError: sum_column() missing 1 required positional argume,fffff,nothing_passes,0/4,0,0,0
+val,706,Mbpp/888,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,707,Mbpp/907,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,709,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,713,Mbpp/81,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,717,Mbpp/104,1,answer,0,"AssertionError: Failed for inputs '[[['green', 'orange'], ['",PPPff,draft_lost,6/8,0,0,0
+val,720,Mbpp/160,1,answer,0,"AssertionError: Failed for inputs '[2, 3, 7]': Expected '(2,",fffff,nothing_passes,5/5,1,0,0
+val,726,Mbpp/239,1,answer,0,"AssertionError: Failed for inputs '[10, 4]': Expected '4', b",fffff,nothing_passes,5/5,1,0,0
+val,729,Mbpp/285,1,answer,0,AssertionError: Failed for inputs '['ac']': Expected 'False',fPPff,draft_lost,5/5,0,0,0
+val,736,Mbpp/368,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,737,Mbpp/371,1,answer,0,TypeError: smallest_missing() takes 1 positional argument bu,fffff,nothing_passes,5/5,0,1,0
+val,738,Mbpp/374,1,answer,0,AssertionError,fffff,nothing_passes,4/5,0,0,0
+val,739,Mbpp/380,1,answer,0,AssertionError,fffff,nothing_passes,4/5,0,0,0
+val,741,Mbpp/390,1,nonanswer,0,"TypeError: can only concatenate list (not ""str"") to list",,nonanswer,,,0,0
+val,742,Mbpp/433,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,5/5,0,1,0
+val,745,Mbpp/550,1,answer,0,TypeError: find_Max() takes 1 positional argument but 3 were,fffff,nothing_passes,4/4,0,0,0
+val,747,Mbpp/592,1,answer,0,"AssertionError: Failed for inputs '[3]': Expected '15', but ",fffff,nothing_passes,3/5,0,0,0
+val,748,Mbpp/619,1,answer,0,TypeError: move_num() missing 1 required positional argument,PPPff,draft_lost,5/5,1,0,0
+val,751,Mbpp/651,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+val,755,Mbpp/719,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+val,756,Mbpp/722,1,nonanswer,0,AttributeError: 'tuple' object has no attribute 'get',,nonanswer,,,0,0
+val,757,Mbpp/748,1,answer,0,AssertionError: Failed for inputs '['MyNameIsAIAndIAmHereToH,fffff,nothing_passes,4/5,0,0,0
+val,766,Mbpp/888,1,answer,0,TypeError: substract_elements() takes 1 positional argument ,fffff,nothing_passes,3/5,0,0,0
+val,769,Mbpp/960,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+fresh,4,Mbpp/265,1,answer,0,"AssertionError: Failed for inputs '[['a', 'b', 'c', 'd', 'e'",fffff,nothing_passes,5/5,1,0,0
+fresh,5,Mbpp/294,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, [3, 4, [5, 6, [7,",fffff,nothing_passes,5/5,0,0,0
+fresh,7,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,4/5,1,1,0
+fresh,11,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+fresh,14,Mbpp/675,1,answer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,fffff,nothing_passes,5/5,1,0,0
+fresh,17,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,4/5,1,1,1
+fresh,19,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 2 positional arguments,fffff,nothing_passes,5/5,0,0,0
+fresh,20,Mbpp/101,1,answer,0,"AssertionError: Failed for inputs '[[12, 3, 5, 7, 19], 2]': ",fffff,nothing_passes,5/5,1,0,0
+fresh,21,Mbpp/129,1,answer,0,TypeError: unsupported operand type(s) for %: 'list' and 'in,fPfff,draft_lost,5/5,1,0,0
+fresh,25,Mbpp/294,1,answer,0,"AssertionError: Failed for inputs '[['Python', 3, 2, 4, 5, '",fffff,nothing_passes,2/5,0,0,0
+fresh,27,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,5/5,1,1,0
+fresh,28,Mbpp/363,1,answer,0,"TypeError: can only concatenate tuple (not ""int"") to tuple",fffff,nothing_passes,5/5,0,0,0
+fresh,31,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+fresh,34,Mbpp/675,1,answer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,fffff,nothing_passes,5/5,1,0,0
+fresh,37,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,4/5,1,1,1
+fresh,39,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 2 positional arguments,fffff,nothing_passes,5/5,1,0,0
+fresh,41,Mbpp/129,1,answer,0,"AssertionError: Failed for inputs '[[[2, 7, 6], [9, 5, 1], [",fffff,nothing_passes,4/5,1,0,0
+fresh,44,Mbpp/265,1,answer,0,TypeError: list_split() takes 1 positional argument but 2 we,fffff,nothing_passes,0/4,0,0,0
+fresh,45,Mbpp/294,1,answer,0,"AssertionError: Failed for inputs '[['3.14', False, 7.5]]': ",fffff,nothing_passes,5/5,0,0,0
+fresh,47,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,5/5,1,1,0
+fresh,51,Mbpp/438,1,answer,0,TypeError: count_bidirectional() missing 1 required position,fffff,nothing_passes,4/5,0,0,0
+fresh,52,Mbpp/605,1,answer,0,"AssertionError: Failed for inputs '[13]': Expected 'True', b",PPPff,draft_lost,5/5,0,0,0
+fresh,54,Mbpp/675,1,answer,0,AssertionError,fffff,nothing_passes,0/5,0,0,0
+fresh,57,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,5/5,1,0,0
+fresh,59,Mbpp/916,1,answer,0,AssertionError,fffff,nothing_passes,3/5,1,0,0
+fresh,65,Mbpp/294,1,answer,0,TypeError: '>' not supported between instances of 'int' and ,fffff,nothing_passes,5/5,0,0,0
+fresh,67,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,5/5,1,1,0
+fresh,68,Mbpp/363,1,answer,0,"TypeError: can only concatenate tuple (not ""int"") to tuple",fffff,nothing_passes,5/5,1,0,0
+fresh,71,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,5/5,1,0,0
+fresh,74,Mbpp/675,1,answer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,PPPff,draft_lost,5/5,1,0,0
+fresh,77,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,3/5,1,1,1
+fresh,78,Mbpp/835,1,answer,0,TypeError: slope() takes 2 positional arguments but 4 were g,fffff,nothing_passes,4/5,1,0,0
+fresh,79,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 2 positional arguments,fffff,nothing_passes,5/5,1,0,0
+fresh,84,Mbpp/265,1,nonanswer,0,"AssertionError: Failed for inputs '[['a', 'b', 'c', 'd', 'e'",,nonanswer,,,0,0
+fresh,85,Mbpp/294,1,answer,0,TypeError: '>' not supported between instances of 'int' and ,fffff,nothing_passes,4/5,1,0,0
+fresh,87,Mbpp/351,1,answer,0,TypeError: first_Element() takes 1 positional argument but 3,fffff,nothing_passes,5/5,0,0,0
+fresh,88,Mbpp/363,1,answer,0,"TypeError: can only concatenate tuple (not ""int"") to tuple",fffff,nothing_passes,5/5,0,0,0
+fresh,91,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+fresh,93,Mbpp/612,1,nonanswer,0,TypeError: merge() missing 1 required positional argument: ',,nonanswer,,,0,0
+fresh,94,Mbpp/675,1,answer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,fffff,nothing_passes,5/5,1,0,0
+fresh,96,Mbpp/791,1,answer,1,TypeError: remove_nested() missing 1 required positional arg,fffff,nothing_passes,4/4,1,0,0
+fresh,97,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,4/5,1,0,0
+fresh,99,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 1 positional argument ,fffff,nothing_passes,5/5,0,0,0
+fresh,102,Mbpp/169,1,answer,0,TypeError: 'int' object is not iterable,fffff,nothing_passes,4/5,1,0,0
+fresh,105,Mbpp/294,1,answer,0,"AssertionError: Failed for inputs '[['Python', 3, 2, 4, 5, '",fffff,nothing_passes,5/5,0,0,0
+fresh,107,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,5/5,1,1,0
+fresh,108,Mbpp/363,1,answer,0,"TypeError: can only concatenate tuple (not ""int"") to tuple",fffff,nothing_passes,5/5,1,0,0
+fresh,111,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,5/5,0,0,0
+fresh,113,Mbpp/612,1,answer,0,TypeError: merge() missing 1 required positional argument: ',fffff,nothing_passes,0/4,0,0,0
+fresh,114,Mbpp/675,1,nonanswer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,,nonanswer,,,0,0
+fresh,117,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,0/5,1,0,0
+fresh,119,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 1 positional argument ,fffff,nothing_passes,4/4,0,0,0
+fresh,120,Mbpp/101,1,answer,0,"AssertionError: Failed for inputs '[[12, 3, 5, 7, 19], 2]': ",fffff,nothing_passes,0/5,1,0,0
+fresh,125,Mbpp/294,1,answer,0,"AssertionError: Failed for inputs '[['3.14', False, 7.5]]': ",fffff,nothing_passes,5/5,0,0,0
+fresh,127,Mbpp/351,1,answer,0,TypeError: first_Element() takes 2 positional arguments but ,fffff,nothing_passes,5/5,0,1,0
+fresh,128,Mbpp/363,1,answer,0,"TypeError: can only concatenate tuple (not ""int"") to tuple",fffff,nothing_passes,5/5,1,0,0
+fresh,131,Mbpp/438,1,answer,0,AssertionError,fffff,nothing_passes,4/5,0,0,0
+fresh,134,Mbpp/675,1,answer,0,TypeError: sum_nums() takes 2 positional arguments but 4 wer,PPPff,draft_lost,5/5,1,0,0
+fresh,137,Mbpp/797,1,answer,0,NameError: name 'sum_in_range' is not defined. Did you mean:,fffff,nothing_passes,5/5,1,1,1
+fresh,139,Mbpp/916,1,answer,0,TypeError: find_triplet_array() takes 2 positional arguments,fffff,nothing_passes,5/5,1,0,0
+fresh,150,HumanEval/116,1,answer,0,"AssertionError: Failed for inputs '[[-2, -3, -4, -5, -6]]': ",fPPff,draft_lost,5/5,0,0,0
+fresh,158,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,1,0,0
+fresh,166,HumanEval/10,1,answer,0,AssertionError: Failed for inputs '['xyz']': Expected 'xyzyx,fffff,nothing_passes,2/5,0,0,0
+fresh,170,HumanEval/47,0,nonanswer,1,"AssertionError: Failed for inputs '[[3, 1, 2, 4, 5]]': Expec",,unreliable,,,0,0
+fresh,171,HumanEval/52,1,answer,0,TypeError: below_threshold() missing 1 required positional a,fffff,nothing_passes,3/5,0,0,0
+fresh,173,HumanEval/113,1,answer,0,TypeError: odd_count() missing 1 required positional argumen,fffff,nothing_passes,0/4,0,0,0
+fresh,174,HumanEval/116,1,answer,0,"AssertionError: Failed for inputs '[[1, 5, 2, 3, 4]]': Expec",fffff,nothing_passes,1/5,0,0,0
+fresh,175,HumanEval/97,1,answer,0,"AssertionError: Failed for inputs '[148, 412]': Expected '16",fffff,nothing_passes,5/5,1,0,0
+fresh,178,HumanEval/128,1,answer,0,TypeError: prod_signs() missing 1 required positional argume,fffff,nothing_passes,5/5,0,0,0
+fresh,179,HumanEval/135,1,answer,1,TypeError: can_arrange() missing 1 required positional argum,fffff,nothing_passes,4/5,0,0,0
+fresh,181,HumanEval/137,1,answer,0,"AssertionError: Failed for inputs '[1, 2]': Expected '2', bu",Pffff,draft_lost,5/5,0,0,0
+fresh,182,HumanEval/138,0,answer,0,RecursionError: maximum recursion depth exceeded in comparis,,unreliable,,,0,0
+fresh,183,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,186,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[]]': Expected '0', but ",fffff,nothing_passes,5/5,0,0,0
+fresh,187,HumanEval/152,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, 3, 4, 5, 1], [1, ",fffff,nothing_passes,5/5,0,0,0
+fresh,188,HumanEval/154,1,answer,1,"AssertionError: Failed for inputs '['xyzw', 'xyw']': Expecte",fffff,nothing_passes,4/5,0,0,0
+fresh,199,HumanEval/113,0,answer,0,AssertionError: Failed for inputs '[['1234567']]': Expected ,,unreliable,,,0,0
+fresh,200,HumanEval/116,1,answer,0,"AssertionError: Failed for inputs '[[-2, -3, -4, -5, -6]]': ",fPPff,draft_lost,4/4,0,0,0
+fresh,208,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,213,HumanEval/154,1,answer,0,"AssertionError: Failed for inputs '['', '']': Expected 'True",fPfff,draft_lost,5/5,1,0,0
+fresh,233,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,236,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[True, True, False, Fals",PfPff,draft_lost,5/5,0,0,0
+fresh,249,HumanEval/113,1,answer,0,AssertionError: Failed for inputs '[['1234567']]': Expected ,fffff,nothing_passes,4/4,0,0,0
+fresh,253,HumanEval/128,1,answer,0,"AssertionError: Failed for inputs '[[]]': Expected 'None', b",fffff,nothing_passes,5/5,0,0,0
+fresh,256,HumanEval/137,1,answer,0,"AssertionError: Failed for inputs '[1, '2,3']': Expected '2,",fffff,nothing_passes,5/5,0,0,0
+fresh,258,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,272,HumanEval/97,1,answer,0,"AssertionError: Failed for inputs '[14, -15]': Expected '20'",PPPff,draft_lost,5/5,0,0,0
+fresh,274,HumanEval/113,0,answer,0,AssertionError: Failed for inputs '[['1234567']]': Expected ,,unreliable,,,0,0
+fresh,276,HumanEval/121,1,answer,1,"AssertionError: Failed for inputs '[[5, 8, 7, 1]]': Expected",PPPff,draft_lost,2/5,0,0,0
+fresh,283,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,288,HumanEval/154,1,answer,0,"AssertionError: Failed for inputs '['', '']': Expected 'True",PPPfP,final_lost,3/5,0,0,0
+fresh,295,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[0.1, 0.2, 0.3]]': Expec",fffff,nothing_passes,5/5,0,0,0
+fresh,306,HumanEval/116,1,answer,0,"AssertionError: Failed for inputs '[[-2, -3, -4, -5, -6]]': ",fffff,nothing_passes,5/5,0,0,0
+fresh,314,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,323,HumanEval/12,1,answer,1,"AssertionError: Failed for inputs '[[]]': Expected 'None', b",fffff,nothing_passes,5/5,0,0,0
+fresh,337,HumanEval/137,1,answer,1,TypeError: '>' not supported between instances of 'int' and ,fffff,nothing_passes,5/5,0,0,0
+fresh,339,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,1,0,0
+fresh,347,HumanEval/10,1,answer,0,AssertionError: Failed for inputs '['xyz']': Expected 'xyzyx,fffff,nothing_passes,5/5,0,0,0
+fresh,348,HumanEval/12,1,answer,1,"AssertionError: Failed for inputs '[[]]': Expected 'None', b",PPPff,draft_lost,5/5,0,0,0
+fresh,353,HumanEval/97,1,answer,0,"AssertionError: Failed for inputs '[-6, -9]': Expected '54',",fffff,nothing_passes,5/5,1,0,0
+fresh,355,HumanEval/113,0,answer,0,AssertionError: Failed for inputs '[['1234567']]': Expected ,,unreliable,,,0,0
+fresh,359,HumanEval/128,1,answer,0,"AssertionError: Failed for inputs '[[1, 2, 2, -4]]': Expecte",Pffff,draft_lost,5/5,0,0,0
+fresh,360,HumanEval/135,1,answer,0,"AssertionError: Failed for inputs '[[6, 0, 1, 2, 3]]': Expec",fffff,nothing_passes,4/5,1,0,0
+fresh,362,HumanEval/137,1,answer,0,"AssertionError: Failed for inputs '[1, 2]': Expected '2', bu",fffff,nothing_passes,5/5,1,0,0
+fresh,363,HumanEval/138,1,answer,0,"AssertionError: Failed for inputs '[4]': Expected 'False', b",fffff,nothing_passes,4/5,1,0,0
+fresh,364,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,1,0,0
+fresh,366,HumanEval/148,1,answer,0,"AssertionError: Failed for inputs '['Jupiter', 'Neptune']': ",fffff,nothing_passes,4/5,0,0,0
+fresh,367,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[0.1, 0.2, 0.3]]': Expec",fffff,nothing_passes,5/5,0,0,0
+fresh,388,HumanEval/137,1,answer,0,TypeError: unsupported operand type(s) for -: 'NoneType' and,fffff,nothing_passes,5/5,0,0,0
+fresh,390,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,393,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[1.0, 3.5, -4.6]]': Expe",fffff,nothing_passes,5/5,1,0,0
+fresh,395,HumanEval/154,1,answer,0,"AssertionError: Failed for inputs '['efef', 'fee']': Expecte",fffff,nothing_passes,3/5,0,0,0
+fresh,400,HumanEval/29,1,answer,0,"AssertionError: Failed for inputs '[['xxx', 'asd', 'xxy', 'j",fffff,nothing_passes,5/5,0,0,0
+fresh,403,HumanEval/52,1,answer,0,"AssertionError: Failed for inputs '[[], 5]': Expected 'True'",fffff,nothing_passes,5/5,0,0,0
+fresh,406,HumanEval/113,0,answer,0,AssertionError: Failed for inputs '[['1234567']]': Expected ,,unreliable,,,0,0
+fresh,411,HumanEval/135,1,answer,0,"AssertionError: Failed for inputs '[[4, 8, 5, 7, 3]]': Expec",fffff,nothing_passes,4/4,0,0,0
+fresh,415,HumanEval/139,1,answer,0,SyntaxError: Exceeds the limit (4300 digits) for integer str,fffff,nothing_passes,5/5,0,0,0
+fresh,423,HumanEval/151,1,answer,0,"AssertionError: Failed for inputs '[[5, 4]]': Expected '25',",fffff,nothing_passes,4/5,0,0,0
+fresh,424,HumanEval/154,1,answer,0,"AssertionError: Failed for inputs '['', '']': Expected 'True",fffff,nothing_passes,3/5,0,0,0

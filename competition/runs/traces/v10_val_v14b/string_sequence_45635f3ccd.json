@@ -1,0 +1,82 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "45635f3ccd31846ab7ca91faae575f98571da669",
+ "entry_point": "string_sequence",
+ "prompt": "def string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe tests call a top-level function (or class, if the task describes one) named `string_sequence`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `string_sequence` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef string_sequence(n: int) -> str:\n    return ' '.join(str(i) for i in range(1, n + 1))\n```",
+   "seconds": 3.36
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe tests call a top-level function (or class, if the task describes one) named `string_sequence`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `string_sequence` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef string_sequence(n: int) -> str:\n    return \" \".join(str(i) for i in range(1, n + 1))\n```",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe tests call a top-level function (or class, if the task describes one) named `string_sequence`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `string_sequence` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef string_sequence(n: int) -> str:\n    return ' '.join(str(i) for i in range(1, n + 1))\n```",
+   "seconds": 0.66
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `string_sequence`):\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nWrite 8 diverse argument lists for calling `string_sequence` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n  [0],        # edge case: zero length, expect empty string or no output\n  [1],        # minimal positive length, single number\n  [5],        # small positive length, typical case\n  [-1],       # negative length, possibly invalid or empty output\n  [10],       # larger positive length, check formatting and performance\n  [100],      # much larger input, stress test for performance or memory\n  [2],        # very small input, to check spacing correctness between two numbers\n  [999999],   # very large input, test handling of big numbers and string size\n]\n```",
+   "seconds": 1.57
+  },
+  {
+   "call": "exec",
+   "code_chars": 3352,
+   "output_tail": " 999715 999716 999717 999718 999719 999720 999721 999722 999723 999724 999725 999726 999727 999728 999729 999730 999731 999732 999733 999734 999735 999736 999737 999738 999739 999740 999741 999742 999743 999744 999745 999746 999747 999748 999749 999750 999751 999752 999753 999754 999755 999756 999757 999758 999759 999760 999761 999762 999763 999764 999765 999766 999767 999768 999769 999770 999771 999772 999773 999774 999775 999776 999777 999778 999779 999780 999781 999782 999783 999784 999785 999786 999787 999788 999789 999790 999791 999792 999793 999794 999795 999796 999797 999798 999799 999800 999801 999802 999803 999804 999805 999806 999807 999808 999809 999810 999811 999812 999813 999814 999815 999816 999817 999818 999819 999820 999821 999822 999823 999824 999825 999826 999827 999828 999829 999830 999831 999832 999833 999834 999835 999836 999837 999838 999839 999840 999841 999842 999843 999844 999845 999846 999847 999848 999849 999850 999851 999852 999853 999854 999855 999856 999857 999858 999859 999860 999861 999862 999863 999864 999865 999866 999867 999868 999869 999870 999871 999872 999873 999874 999875 999876 999877 999878 999879 999880 999881 999882 999883 999884 999885 999886 999887 999888 999889 999890 999891 999892 999893 999894 999895 999896 999897 999898 999899 999900 999901 999902 999903 999904 999905 999906 999907 999908 999909 999910 999911 999912 999913 999914 999915 999916 999917 999918 999919 999920 999921 999922 999923 999924 999925 999926 999927 999928 999929 999930 999931 999932 999933 999934 999935 999936 999937 999938 999939 999940 999941 999942 999943 999944 999945 999946 999947 999948 999949 999950 999951 999952 999953 999954 999955 999956 999957 999958 999959 999960 999961 999962 999963 999964 999965 999966 999967 999968 999969 999970 999971 999972 999973 999974 999975 999976 999977 999978 999979 999980 999981 999982 999983 999984 999985 999986 999987 999988 999989 999990 999991 999992 999993 999994 999995 999996 999997 999998 999999'\"]}\n",
+   "seconds": 1.39
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `string_sequence`):\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nOur current program:\n```python\ndef string_sequence(n: int) -> str:\n    return ' '.join((str(i) for i in range(1, n + 1)))\n```\n\nBefore writing the final version we will ask the user one question about this program.\n\nIf an example in the task disagrees with the task's own text, reply with one line\nCLASH: <the question>\nthat quotes the example call with its stated result, says what the text implies for that same call,\nand asks which of the two is intended.\n\nOtherwise describe what the program above does on ordinary inputs, in plain words without code, in\nthree lines:\nARGS: <the arguments `string_sequence` takes, in order, with their types and shape>\nRETURNS: <the exact type and format of the result>\nRULE: <what it computes, in one sentence and in the task's own terms; where the drafts disagreed\n(notes above), say what this program does there>\nKeep each line under 20 words, and do not name libraries or helper functions.",
+   "response": "ARGS: n is an integer representing how many numbers to include in the sequence  \nRETURNS: a string of numbers separated by spaces, from 1 up to n inclusive  \nRULE: returns a space-delimited string of numbers counting from 1 to n in order",
+   "seconds": 0.92
+  },
+  {
+   "call": "ask",
+   "question": "About string_sequence: my current version takes n is an integer representing how many numbers to include in the sequence and returns a string of numbers separated by spaces, from 1 up to n inclusive; returns a space-delimited string of numbers counting from 1 to n in order. For example, string_sequence(1) returns '1'. Is that what you intend, or should it behave differently or return a different format?",
+   "answer": "The function should return a space-delimited string of numbers counting from 1 up to n inclusive, as you described."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe user was asked: About string_sequence: my current version takes n is an integer representing how many numbers to include in the sequence and returns a string of numbers separated by spaces, from 1 up to n inclusive; returns a space-delimited string of numbers counting from 1 to n in order. For example, string_sequence(1) returns '1'. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should return a space-delimited string of numbers counting from 1 up to n inclusive, as you described.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `string_sequence`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `string_sequence` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef string_sequence(n: int) -> str:\n    return ' '.join(str(i) for i in range(1, n + 1))\n```",
+   "seconds": 0.73
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe user was asked: About string_sequence: my current version takes n is an integer representing how many numbers to include in the sequence and returns a string of numbers separated by spaces, from 1 up to n inclusive; returns a space-delimited string of numbers counting from 1 to n in order. For example, string_sequence(1) returns '1'. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should return a space-delimited string of numbers counting from 1 up to n inclusive, as you described.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `string_sequence`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `string_sequence` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef string_sequence(n: int) -> str:\n    return ' '.join(str(i) for i in range(1, n + 1))\n```",
+   "seconds": 0.71
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `string_sequence`):\ndef string_sequence(n: int) -> str:\n  \"\"\" Return a string containing space-delimited numbers.\n\nThe user clarified:\nQ: About string_sequence: my current version takes n is an integer representing how many numbers to include in the sequence and returns a string of numbers separated by spaces, from 1 up to n inclusive; returns a space-delimited string of numbers counting from 1 to n in order. For example, string_sequence(1) returns '1'. Is that what you intend, or should it behave differently or return a different format?\nA: The function should return a space-delimited string of numbers counting from 1 up to n inclusive, as you described.\n\nWrite 3-5 Python assert statements that call `string_sequence` and check ONLY the behaviour fixed by this\nclarification. Do not define `string_sequence`. Enclose them in ```python and ```.",
+   "response": "```python\nassert string_sequence(1) == \"1\"\nassert string_sequence(3) == \"1 2 3\"\nassert string_sequence(5) == \"1 2 3 4 5\"\nassert string_sequence(10) == \"1 2 3 4 5 6 7 8 9 10\"\n```",
+   "seconds": 0.83
+  },
+  {
+   "call": "exec",
+   "code_chars": 3251,
+   "output_tail": " 999715 999716 999717 999718 999719 999720 999721 999722 999723 999724 999725 999726 999727 999728 999729 999730 999731 999732 999733 999734 999735 999736 999737 999738 999739 999740 999741 999742 999743 999744 999745 999746 999747 999748 999749 999750 999751 999752 999753 999754 999755 999756 999757 999758 999759 999760 999761 999762 999763 999764 999765 999766 999767 999768 999769 999770 999771 999772 999773 999774 999775 999776 999777 999778 999779 999780 999781 999782 999783 999784 999785 999786 999787 999788 999789 999790 999791 999792 999793 999794 999795 999796 999797 999798 999799 999800 999801 999802 999803 999804 999805 999806 999807 999808 999809 999810 999811 999812 999813 999814 999815 999816 999817 999818 999819 999820 999821 999822 999823 999824 999825 999826 999827 999828 999829 999830 999831 999832 999833 999834 999835 999836 999837 999838 999839 999840 999841 999842 999843 999844 999845 999846 999847 999848 999849 999850 999851 999852 999853 999854 999855 999856 999857 999858 999859 999860 999861 999862 999863 999864 999865 999866 999867 999868 999869 999870 999871 999872 999873 999874 999875 999876 999877 999878 999879 999880 999881 999882 999883 999884 999885 999886 999887 999888 999889 999890 999891 999892 999893 999894 999895 999896 999897 999898 999899 999900 999901 999902 999903 999904 999905 999906 999907 999908 999909 999910 999911 999912 999913 999914 999915 999916 999917 999918 999919 999920 999921 999922 999923 999924 999925 999926 999927 999928 999929 999930 999931 999932 999933 999934 999935 999936 999937 999938 999939 999940 999941 999942 999943 999944 999945 999946 999947 999948 999949 999950 999951 999952 999953 999954 999955 999956 999957 999958 999959 999960 999961 999962 999963 999964 999965 999966 999967 999968 999969 999970 999971 999972 999973 999974 999975 999976 999977 999978 999979 999980 999981 999982 999983 999984 999985 999986 999987 999988 999989 999990 999991 999992 999993 999994 999995 999996 999997 999998 999999'\"]}\n",
+   "seconds": 0.84
+  },
+  {
+   "call": "exec",
+   "code_chars": 1700,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n",
+   "seconds": 0.52
+  }
+ ],
+ "final_code": "def string_sequence(n: int) -> str:\n    return ' '.join((str(i) for i in range(1, n + 1)))",
+ "error": null,
+ "seconds": 13.3
+}

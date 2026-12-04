@@ -1,0 +1,82 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "f6a192c69874b9a9cfe66b728e09a8adb758bc0a",
+ "entry_point": "sum_to_n",
+ "prompt": "def candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_to_n`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_to_n` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2\n```",
+   "seconds": 0.69
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_to_n`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_to_n` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_to_n(n):\n    return n * (n + 1) // 2\n```",
+   "seconds": 0.62
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_to_n`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_to_n` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2\n```",
+   "seconds": 0.71
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_to_n`):\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nWrite 8 diverse argument lists for calling `sum_to_n` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [0],          # sum to zero\n    [1],          # smallest positive integer\n    [-1],         # negative integer input\n    [10],         # small positive integer\n    [100],        # larger positive integer\n    [999999],     # very large integer\n    [2],          # even number\n    [3]           # odd number\n]\n```",
+   "seconds": 1.05
+  },
+  {
+   "call": "exec",
+   "code_chars": 3231,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": [], \"c2\": []}\n__RESULT__{\"c0\": [\"0\"], \"c1\": [\"0\"], \"c2\": [\"0\"]}\n__RESULT__{\"c0\": [\"0\", \"1\"], \"c1\": [\"0\", \"1\"], \"c2\": [\"0\", \"1\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\"], \"c1\": [\"0\", \"1\", \"0\"], \"c2\": [\"0\", \"1\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\"], \"c1\": [\"0\", \"1\", \"0\", \"55\"], \"c2\": [\"0\", \"1\", \"0\", \"55\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\"], \"c2\": [\"0\", \"1\", \"0\", \"55\", \"5050\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\"], \"c2\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\"], \"c2\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\", \"6\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\", \"6\"], \"c2\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\", \"6\"]}\n",
+   "seconds": 0.51
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `sum_to_n`):\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nOur current program:\n```python\ndef sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2\n```\n\nBefore writing the final version we will ask the user one question about this program.\n\nIf an example in the task disagrees with the task's own text, reply with one line\nCLASH: <the question>\nthat quotes the example call with its stated result, says what the text implies for that same call,\nand asks which of the two is intended.\n\nOtherwise describe what the program above does on ordinary inputs, in plain words without code, in\nthree lines:\nARGS: <the arguments `sum_to_n` takes, in order, with their types and shape>\nRETURNS: <the exact type and format of the result>\nRULE: <what it computes, in one sentence and in the task's own terms; where the drafts disagreed\n(notes above), say what this program does there>\nKeep each line under 20 words, and do not name libraries or helper functions.",
+   "response": "ARGS: n is an integer representing the upper limit of numbers to sum.  \nRETURNS: an integer representing the sum of all integers from 1 to n inclusive.  \nRULE: computes the sum of numbers from 1 up to n using the formula n*(n+1)//2.",
+   "seconds": 0.85
+  },
+  {
+   "call": "ask",
+   "question": "About sum_to_n: my current version takes n is an integer representing the upper limit of numbers to sum and returns an integer representing the sum of all integers from 1 to n inclusive; computes the sum of numbers from 1 up to n using the formula n(n+1)//2. For example, sum_to_n(1) returns 1. Is that what you intend, or should it behave differently or return a different format?",
+   "answer": "The function should sum the integers from 1 through n, inclusive."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe user was asked: About sum_to_n: my current version takes n is an integer representing the upper limit of numbers to sum and returns an integer representing the sum of all integers from 1 to n inclusive; computes the sum of numbers from 1 up to n using the formula n(n+1)//2. For example, sum_to_n(1) returns 1. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should sum the integers from 1 through n, inclusive.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_to_n`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_to_n` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2\n```",
+   "seconds": 0.9
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe user was asked: About sum_to_n: my current version takes n is an integer representing the upper limit of numbers to sum and returns an integer representing the sum of all integers from 1 to n inclusive; computes the sum of numbers from 1 up to n using the formula n(n+1)//2. For example, sum_to_n(1) returns 1. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should sum the integers from 1 through n, inclusive.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_to_n`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_to_n` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2\n```",
+   "seconds": 1.19
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_to_n`):\ndef candidate(n: int):\n  \"\"\"candidate is a function that sums numbers.\n  \"\"\"\n\nThe user clarified:\nQ: About sum_to_n: my current version takes n is an integer representing the upper limit of numbers to sum and returns an integer representing the sum of all integers from 1 to n inclusive; computes the sum of numbers from 1 up to n using the formula n(n+1)//2. For example, sum_to_n(1) returns 1. Is that what you intend, or should it behave differently or return a different format?\nA: The function should sum the integers from 1 through n, inclusive.\n\nWrite 3-5 Python assert statements that call `sum_to_n` and check ONLY the behaviour fixed by this\nclarification. Do not define `sum_to_n`. Enclose them in ```python and ```.",
+   "response": "```python\nassert sum_to_n(1) == 1\nassert sum_to_n(5) == 15  # 1+2+3+4+5 = 15\nassert sum_to_n(10) == 55  # 1+2+...+10 = 55\nassert sum_to_n(0) == 0  # edge case: sum to 0 should be 0\nassert sum_to_n(100) == 5050  # sum of first 100 natural numbers\n```",
+   "seconds": 1.42
+  },
+  {
+   "call": "exec",
+   "code_chars": 3176,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"0\"], \"c1\": [\"0\"]}\n__RESULT__{\"c0\": [\"0\", \"1\"], \"c1\": [\"0\", \"1\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\"], \"c1\": [\"0\", \"1\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\"], \"c1\": [\"0\", \"1\", \"0\", \"55\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\"]}\n__RESULT__{\"c0\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\", \"6\"], \"c1\": [\"0\", \"1\", \"0\", \"55\", \"5050\", \"499999500000\", \"3\", \"6\"]}\n",
+   "seconds": 0.54
+  },
+  {
+   "call": "exec",
+   "code_chars": 1599,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.73
+  }
+ ],
+ "final_code": "def sum_to_n(n: int) -> int:\n    return n * (n + 1) // 2",
+ "error": null,
+ "seconds": 10.0
+}

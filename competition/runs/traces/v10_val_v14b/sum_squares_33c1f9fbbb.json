@@ -1,0 +1,70 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "33c1f9fbbb66e248b4f08bdda869e551b092a3b8",
+ "entry_point": "sum_squares",
+ "prompt": "def sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_squares`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_squares` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_squares(lst):\n    return sum(round(x)**2 for x in lst)\n```",
+   "seconds": 1.03
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_squares`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_squares` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_squares(lst):\n    return sum(round(x) ** 2 for x in lst)\n```",
+   "seconds": 0.95
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_squares`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_squares` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_squares(lst):\n    return sum(round(x)**2 for x in lst)\n```",
+   "seconds": 1.13
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_squares`):\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nWrite 8 diverse argument lists for calling `sum_squares` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [ [1.2, 2.5, 3.7] ],                # normal floats, rounding affects values\n    [ [0, -1, -2, -3.6] ],             # zeros and negative numbers\n    [ [10] ],                          # single element list\n    [ [] ],                           # empty list\n    [ [1.4999, 1.5, 1.5001] ],         # values near .5 for rounding behavior\n    [ [1000000.4, -1000000.5] ],       # very large magnitude numbers\n    [ [2.0, 3.0, 4.0] ],               # integers as floats, no rounding needed\n    [ [float('nan'), float('inf'), -float('inf')] ]  # special float values (NaN, Infinity)\n]\n```",
+   "seconds": 1.78
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `sum_squares`):\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nOur current program:\n```python\ndef sum_squares(lst):\n    return sum((round(x) ** 2 for x in lst))\n```\n\nBefore writing the final version we will ask the user one question about this program.\n\nIf an example in the task disagrees with the task's own text, reply with one line\nCLASH: <the question>\nthat quotes the example call with its stated result, says what the text implies for that same call,\nand asks which of the two is intended.\n\nOtherwise describe what the program above does on ordinary inputs, in plain words without code, in\nthree lines:\nARGS: <the arguments `sum_squares` takes, in order, with their types and shape>\nRETURNS: <the exact type and format of the result>\nRULE: <what it computes, in one sentence and in the task's own terms; where the drafts disagreed\n(notes above), say what this program does there>\nKeep each line under 20 words, and do not name libraries or helper functions.",
+   "response": "ARGS: A list of numbers, each element a float or integer  \nRETURNS: A single integer, the sum of squared rounded elements  \nRULE: Rounds each element, squares it, then sums all squared values in the list",
+   "seconds": 0.81
+  },
+  {
+   "call": "ask",
+   "question": "About sum_squares: my current version takes A list of numbers, each element a float or integer and returns A single integer, the sum of squared rounded elements; Rounds each element, squares it, then sums all squared values in the list. Is that what you intend, or should it behave differently or return a different format?",
+   "answer": "Each element should be rounded up using the ceiling function before squaring, and the function should return the sum as an integer."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe user was asked: About sum_squares: my current version takes A list of numbers, each element a float or integer and returns A single integer, the sum of squared rounded elements; Rounds each element, squares it, then sums all squared values in the list. Is that what you intend, or should it behave differently or return a different format?\nThey answered: Each element should be rounded up using the ceiling function before squaring, and the function should return the sum as an integer.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_squares`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_squares` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\nimport math\n\ndef sum_squares(lst):\n    return sum(math.ceil(x) ** 2 for x in lst)\n```",
+   "seconds": 0.55
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe user was asked: About sum_squares: my current version takes A list of numbers, each element a float or integer and returns A single integer, the sum of squared rounded elements; Rounds each element, squares it, then sums all squared values in the list. Is that what you intend, or should it behave differently or return a different format?\nThey answered: Each element should be rounded up using the ceiling function before squaring, and the function should return the sum as an integer.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_squares`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_squares` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\nimport math\n\ndef sum_squares(lst):\n    return int(sum(math.ceil(x)**2 for x in lst))\n```",
+   "seconds": 0.99
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_squares`):\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the list,\n    round each element in the list first.\n    \"\"\"\n\nThe user clarified:\nQ: About sum_squares: my current version takes A list of numbers, each element a float or integer and returns A single integer, the sum of squared rounded elements; Rounds each element, squares it, then sums all squared values in the list. Is that what you intend, or should it behave differently or return a different format?\nA: Each element should be rounded up using the ceiling function before squaring, and the function should return the sum as an integer.\n\nWrite 3-5 Python assert statements that call `sum_squares` and check ONLY the behaviour fixed by this\nclarification. Do not define `sum_squares`. Enclose them in ```python and ```.",
+   "response": "```python\nimport math\n\nassert sum_squares([1.1, 2.3, 3.7]) == (math.ceil(1.1)**2 + math.ceil(2.3)**2 + math.ceil(3.7)**2)\nassert sum_squares([-1.2, 0, 4.5]) == (math.ceil(-1.2)**2 + math.ceil(0)**2 + math.ceil(4.5)**2)\nassert sum_squares([0.0, 0.1, 0.9]) == (math.ceil(0.0)**2 + math.ceil(0.1)**2 + math.ceil(0.9)**2)\nassert sum_squares([5.0, 5.0, 5.0]) == (math.ceil(5.0)**2 * 3)\n```",
+   "seconds": 1.7
+  },
+  {
+   "call": "exec",
+   "code_chars": 1953,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n",
+   "seconds": 0.53
+  }
+ ],
+ "final_code": "import math\n\ndef sum_squares(lst):\n    return sum((math.ceil(x) ** 2 for x in lst))",
+ "error": null,
+ "seconds": 10.5
+}

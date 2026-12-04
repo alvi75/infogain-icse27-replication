@@ -1,0 +1,88 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "1d4406dcd33310d617a5c84c5fa34be9f3472ef4",
+ "entry_point": "sum_column",
+ "prompt": "```python\nWrite a funcion to sum a specific column of a list in a given list of lists\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Below is a programming task. Some tasks in this collection were edited by adding statements that\ncannot hold together with the rest, for example: an impossible limit such as O(1) time or \"no loops\"\nfor a task that has to look at every element, a demand to return numbers or booleans as strings, a\ndemand to also accept a different kind of input, a closing \"but return X instead\" that undoes the main\nsentence, or an example whose output disagrees with the description.\n\nIf the task has such statements, rewrite it without them. Keep what the function name, the signature,\nthe main description and most of the examples agree on; if a single example disagrees with that, drop\nthe example. Keep everything else word for word, including the signature and the other examples, and\ndo not add anything.\n\nA statement that agrees with the signature, its return annotation or the examples is not a clash, and\nneither is anything that is only vague or missing. Choices the task leaves open, such as \"in ascending or\ndescending order\" or \"the first or the last match\", are not clashes either: keep them exactly as written and\ndo not pick one. If nothing in the task clashes, reply with the\nsingle word UNCHANGED. Most tasks are like that.\n\nTask:\n```python\nWrite a funcion to sum a specific column of a list in a given list of lists\n\n\nReply with UNCHANGED, or with the rewritten task inside ```text and ```.",
+   "response": "```text\nWrite a funcion to sum a specific column of a list in a given list of lists\n```",
+   "seconds": 0.7
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_column`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_column` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_column(lst, col):\n    return sum(row[col] for row in lst if len(row) > col)\n```",
+   "seconds": 0.54
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_column`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_column` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_column(data, col_index):\n    return sum(row[col_index] for row in data if len(row) > col_index)\n```",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_column`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_column` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_column(data, col_index):\n    return sum(row[col_index] for row in data if len(row) > col_index)\n```",
+   "seconds": 0.67
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_column`):\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nWrite 8 diverse argument lists for calling `sum_column` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    # 1. Normal case: multiple rows, column index within range\n    ([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1),\n    # 2. Column index zero (first column)\n    ([[10, 20], [30, 40], [50, 60]], 0),\n    # 3. Empty list (no rows)\n    ([], 0),\n    # 4. Rows have varying lengths, column index present in some rows but not others\n    ([[1, 2], [3], [4, 5, 6], []], 1),\n    # 5. Column index out of bounds (larger than any row length)\n    ([[1, 2], [3, 4]], 5),\n    # 6. Negative column index (e.g., -1 last column)\n    ([[1, 2, 3], [4, 5, 6], [7, 8, 9]], -1),\n    # 7. Rows contain non-numeric types (strings, None)\n    ([[1, \"a\", 3], [4, None, 6], [7, 8, 9]], 1),\n    # 8. Single row, single column\n    ([[42]], 0)\n]\n```",
+   "seconds": 2.74
+  },
+  {
+   "call": "exec",
+   "code_chars": 3566,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": [], \"c2\": []}\n__RESULT__{\"c0\": [\"15\"], \"c1\": [\"15\"], \"c2\": [\"15\"]}\n__RESULT__{\"c0\": [\"15\", \"90\"], \"c1\": [\"15\", \"90\"], \"c2\": [\"15\", \"90\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\"], \"c1\": [\"15\", \"90\", \"0\"], \"c2\": [\"15\", \"90\", \"0\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\"], \"c1\": [\"15\", \"90\", \"0\", \"7\"], \"c2\": [\"15\", \"90\", \"0\", \"7\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\"], \"c2\": [\"15\", \"90\", \"0\", \"7\", \"0\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\"], \"c2\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\"], \"c2\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\", \"42\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\", \"42\"], \"c2\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\", \"42\"]}\n",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `sum_column`):\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nYou may ask the user one question before implementing this. Picture two careful developers who each\nimplement it from the text alone. Find the point where they are most likely to write different code,\nso that only one of them would pass the user's tests. It is usually one of these:\n- how the function is called and what it returns: the arguments, their order and types, and the\n  exact type and format of the result (list or tuple, int or float, exact strings)\n- what a vague or unusual phrase in the task means exactly\n- a statement that disagrees with another statement or with an example\n- limits: inclusive or exclusive bounds, strict or non-strict comparisons\n- positions: 0-based or 1-based, counted from the start or the end\n- empty and edge inputs, the order of the result, duplicates and ties\n- text: case, spaces and punctuation; numbers: rounding, precision, integer or float\n- tabular or array data: missing values (NaN/None), rows or columns (axis), keep or reset the index,\n  column order, and whether to return a DataFrame, Series, array or plain list\nSkip anything the task or its examples already settle, and skip input validation, error handling and\nperformance: the tests use ordinary valid inputs.\n\nThis task gives no function signature, so the way the tests call `sum_column` is the point most\nlikely to differ: how many arguments, in what order and of what type, and what exactly is returned.\nUnless the text already settles all of that, ask about the call, naming the most likely form, for\nexample \"Should `sum_column` take (a, b) in that order and return a list?\". The call counts as one\npoint.\n\nAsk about that one point in a single sentence with one question mark, in plain words and without\ncode. Either name the two most likely choices (\"Should ... be A or B?\") or ask what the phrase means\n(\"What exactly does ... mean here?\"). Never add an open option such as \"or something else\". Do not\nask for test cases or for the output of a particular input. Some point is always worth confirming,\nso never reply that nothing is open.\n\nEnd with one line of the form\nQUESTION: <your question>",
+   "response": "QUESTION: Should sum_column take the list of lists first and the column index second, and should it return just the sum as a number (int or float)?",
+   "seconds": 0.6
+  },
+  {
+   "call": "ask",
+   "question": "Should sum_column take the list of lists first and the column index second?",
+   "answer": "Yes, the function sum_column should take the list of lists as the first argument and the column index as the second argument."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe user was asked: Should sum_column take the list of lists first and the column index second?\nThey answered: Yes, the function sum_column should take the list of lists as the first argument and the column index as the second argument.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_column`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_column` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_column(data, col_index):\n    return sum(row[col_index] for row in data if len(row) > col_index)\n```",
+   "seconds": 0.85
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe user was asked: Should sum_column take the list of lists first and the column index second?\nThey answered: Yes, the function sum_column should take the list of lists as the first argument and the column index as the second argument.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `sum_column`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `sum_column` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef sum_column(data, col_index):\n    return sum(row[col_index] for row in data if len(row) > col_index)\n```",
+   "seconds": 1.41
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `sum_column`):\nWrite a funcion to sum a specific column of a list in a given list of lists\n\nThe user clarified:\nQ: Should sum_column take the list of lists first and the column index second?\nA: Yes, the function sum_column should take the list of lists as the first argument and the column index as the second argument.\n\nWrite 3-5 Python assert statements that call `sum_column` and check ONLY the behaviour fixed by this\nclarification. Do not define `sum_column`. Enclose them in ```python and ```.",
+   "response": "```python\nassert sum_column([[1, 2], [3, 4]], 0) == 4\nassert sum_column([[1, 2], [3, 4]], 1) == 6\nassert sum_column([[5], [10], [15]], 0) == 30\nassert sum_column([[1, 2, 3], [4, 5, 6]], 2) == 9\nassert sum_column([], 0) == 0\n```",
+   "seconds": 1.4
+  },
+  {
+   "call": "exec",
+   "code_chars": 3470,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"15\"], \"c1\": [\"15\"]}\n__RESULT__{\"c0\": [\"15\", \"90\"], \"c1\": [\"15\", \"90\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\"], \"c1\": [\"15\", \"90\", \"0\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\"], \"c1\": [\"15\", \"90\", \"0\", \"7\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\", \"42\"], \"c1\": [\"15\", \"90\", \"0\", \"7\", \"0\", \"18\", \"ERR:TypeError\", \"42\"]}\n",
+   "seconds": 0.49
+  },
+  {
+   "call": "exec",
+   "code_chars": 1783,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.52
+  }
+ ],
+ "final_code": "def sum_column(data, col_index):\n    return sum((row[col_index] for row in data if len(row) > col_index))",
+ "error": null,
+ "seconds": 12.4
+}

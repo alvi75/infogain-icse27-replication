@@ -1,0 +1,82 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "01becc6840f693c0662b967b0c0e151384bba181",
+ "entry_point": "digitSum",
+ "prompt": "def digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `digitSum`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `digitSum` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n```",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `digitSum`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `digitSum` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n```",
+   "seconds": 0.82
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe tests call a top-level function (or class, if the task describes one) named `digitSum`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `digitSum` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n```",
+   "seconds": 0.71
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `digitSum`):\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nWrite 8 diverse argument lists for calling `digitSum` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [\"\"],                           # empty string, no characters\n    [\"12345\"],                      # digits only, no upper characters\n    [\"abcde\"],                      # lowercase letters only\n    [\"ABCDE\"],                      # uppercase letters only\n    [\"AbCdEfG\"],                    # mixed upper and lower case letters\n    [\"!@#$%^&*()\"],                 # special characters only\n    [\"A1B2C3D4E5\"],                 # upper letters mixed with digits\n    [\" \\n\\t\\rXYZ \"],                # whitespace plus uppercase letters with escape chars\n]\n```",
+   "seconds": 1.59
+  },
+  {
+   "call": "exec",
+   "code_chars": 3328,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": [], \"c2\": []}\n__RESULT__{\"c0\": [\"0\"], \"c1\": [\"0\"], \"c2\": [\"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\"], \"c1\": [\"0\", \"0\"], \"c2\": [\"0\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\"], \"c1\": [\"0\", \"0\", \"0\"], \"c2\": [\"0\", \"0\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\"], \"c1\": [\"0\", \"0\", \"0\", \"335\"], \"c2\": [\"0\", \"0\", \"0\", \"335\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\"], \"c2\": [\"0\", \"0\", \"0\", \"335\", \"272\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\"], \"c2\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\"], \"c2\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\", \"267\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\", \"267\"], \"c2\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\", \"267\"]}\n",
+   "seconds": 0.51
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `digitSum`):\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nOur current program:\n```python\ndef digitSum(s):\n    return sum((ord(c) for c in s if c.isupper()))\n```\n\nBefore writing the final version we will ask the user one question about this program.\n\nIf an example in the task disagrees with the task's own text, reply with one line\nCLASH: <the question>\nthat quotes the example call with its stated result, says what the text implies for that same call,\nand asks which of the two is intended.\n\nOtherwise describe what the program above does on ordinary inputs, in plain words without code, in\nthree lines:\nARGS: <the arguments `digitSum` takes, in order, with their types and shape>\nRETURNS: <the exact type and format of the result>\nRULE: <what it computes, in one sentence and in the task's own terms; where the drafts disagreed\n(notes above), say what this program does there>\nKeep each line under 20 words, and do not name libraries or helper functions.",
+   "response": "ARGS: a string s containing characters  \nRETURNS: an integer representing the sum of ASCII codes  \nRULE: sums the ASCII codes of all uppercase letters in the input string s",
+   "seconds": 1.03
+  },
+  {
+   "call": "ask",
+   "question": "About digitSum: my current version takes a string s containing characters and returns an integer representing the sum of ASCII codes; sums the ASCII codes of all uppercase letters in the input string s. For example, digitSum('12345') returns 0. Is that what you intend, or should it behave differently or return a different format?",
+   "answer": "The function should return an integer representing the sum of ASCII codes of uppercase letters in the input string."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe user was asked: About digitSum: my current version takes a string s containing characters and returns an integer representing the sum of ASCII codes; sums the ASCII codes of all uppercase letters in the input string s. For example, digitSum('12345') returns 0. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should return an integer representing the sum of ASCII codes of uppercase letters in the input string.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `digitSum`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `digitSum` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n```",
+   "seconds": 0.66
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe user was asked: About digitSum: my current version takes a string s containing characters and returns an integer representing the sum of ASCII codes; sums the ASCII codes of all uppercase letters in the input string s. For example, digitSum('12345') returns 0. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should return an integer representing the sum of ASCII codes of uppercase letters in the input string.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `digitSum`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `digitSum` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef digitSum(s):\n    return sum(ord(c) for c in s if c.isupper())\n```",
+   "seconds": 0.67
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `digitSum`):\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n    \"\"\"\n\nThe user clarified:\nQ: About digitSum: my current version takes a string s containing characters and returns an integer representing the sum of ASCII codes; sums the ASCII codes of all uppercase letters in the input string s. For example, digitSum('12345') returns 0. Is that what you intend, or should it behave differently or return a different format?\nA: The function should return an integer representing the sum of ASCII codes of uppercase letters in the input string.\n\nWrite 3-5 Python assert statements that call `digitSum` and check ONLY the behaviour fixed by this\nclarification. Do not define `digitSum`. Enclose them in ```python and ```.",
+   "response": "```python\nassert digitSum('ABC') == (ord('A') + ord('B') + ord('C'))\nassert digitSum('aBcD') == (ord('B') + ord('D'))\nassert digitSum('12345') == 0\nassert digitSum('Hello WORLD!') == (ord('H') + ord('W') + ord('O') + ord('R') + ord('L') + ord('D'))\nassert digitSum('') == 0\n```",
+   "seconds": 1.31
+  },
+  {
+   "call": "exec",
+   "code_chars": 3250,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"0\"], \"c1\": [\"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\"], \"c1\": [\"0\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\"], \"c1\": [\"0\", \"0\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\"], \"c1\": [\"0\", \"0\", \"0\", \"335\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\"]}\n__RESULT__{\"c0\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\", \"267\"], \"c1\": [\"0\", \"0\", \"0\", \"335\", \"272\", \"0\", \"335\", \"267\"]}\n",
+   "seconds": 0.71
+  },
+  {
+   "call": "exec",
+   "code_chars": 1751,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.47
+  }
+ ],
+ "final_code": "def digitSum(s):\n    return sum((ord(c) for c in s if c.isupper()))",
+ "error": null,
+ "seconds": 10.3
+}

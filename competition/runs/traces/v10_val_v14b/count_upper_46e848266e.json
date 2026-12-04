@@ -1,0 +1,70 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "46e848266e4a6485640a5facd4cd30154fa8b22f",
+ "entry_point": "count_upper",
+ "prompt": "def tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe tests call a top-level function (or class, if the task describes one) named `count_upper`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `count_upper` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum(1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels)\n```",
+   "seconds": 1.01
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe tests call a top-level function (or class, if the task describes one) named `count_upper`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `count_upper` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum(1 for i, c in enumerate(src) if i % 2 == 0 and c in vowels)\n```",
+   "seconds": 0.91
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe tests call a top-level function (or class, if the task describes one) named `count_upper`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `count_upper` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum(1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels)\n```",
+   "seconds": 0.75
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `count_upper`):\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nWrite 8 diverse argument lists for calling `count_upper` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [\"\"],                   # empty string, no characters at all\n    [\"AEIOU\"],              # all uppercase vowels at positions 0-4 (even and odd)\n    [\"aeiou\"],              # all lowercase vowels, should return 0\n    [\"aEiOu\"],              # mixed case vowels at positions 0-4\n    [\"bAcEdIfOgU\"],         # mix of uppercase vowels at even and odd positions and consonants\n    [\"12345AEIOU67890\"],    # digits interspersed, uppercase vowels at various positions\n    [\"A\"*1000],             # long string of uppercase 'A's to test performance and counting\n    [\"a\"*999 + \"E\"]         # long string ending with uppercase vowel at last position (odd index 999)\n]\n```",
+   "seconds": 1.72
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `count_upper`):\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nOur current program:\n```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum((1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels))\n```\n\nBefore writing the final version we will ask the user one question about this program.\n\nIf an example in the task disagrees with the task's own text, reply with one line\nCLASH: <the question>\nthat quotes the example call with its stated result, says what the text implies for that same call,\nand asks which of the two is intended.\n\nOtherwise describe what the program above does on ordinary inputs, in plain words without code, in\nthree lines:\nARGS: <the arguments `count_upper` takes, in order, with their types and shape>\nRETURNS: <the exact type and format of the result>\nRULE: <what it computes, in one sentence and in the task's own terms; where the drafts disagreed\n(notes above), say what this program does there>\nKeep each line under 20 words, and do not name libraries or helper functions.",
+   "response": "ARGS: one string src, any length  \nRETURNS: one integer count of uppercase vowels at even indices  \nRULE: counts uppercase vowels at even positions, ignoring lowercase vowels and odd positions",
+   "seconds": 0.91
+  },
+  {
+   "call": "ask",
+   "question": "About count_upper: my current version takes one string src, any length and returns one integer count of uppercase vowels at even indices; counts uppercase vowels at even positions, ignoring lowercase vowels and odd positions. Is that what you intend, or should it behave differently or return a different format?",
+   "answer": "The function should be named count_upper, not tally_caps."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe user was asked: About count_upper: my current version takes one string src, any length and returns one integer count of uppercase vowels at even indices; counts uppercase vowels at even positions, ignoring lowercase vowels and odd positions. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should be named count_upper, not tally_caps.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `count_upper`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `count_upper` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum(1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels)\n```",
+   "seconds": 1.13
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe user was asked: About count_upper: my current version takes one string src, any length and returns one integer count of uppercase vowels at even indices; counts uppercase vowels at even positions, ignoring lowercase vowels and odd positions. Is that what you intend, or should it behave differently or return a different format?\nThey answered: The function should be named count_upper, not tally_caps.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `count_upper`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `count_upper` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum(1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels)\n```",
+   "seconds": 1.06
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `count_upper`):\ndef tally_caps(src):\n    \"\"\"\n    Given some text input src, determine how many vowel letters presented in uppercase occur at even positions.\n    \n    For example:\n    tally_caps('aBCdEf') returns 1\n    tally_caps('abcdefg') returns 0\n    tally_caps('dBBE') returns 0\n    \"\"\"\n\n\nThe user clarified:\nQ: About count_upper: my current version takes one string src, any length and returns one integer count of uppercase vowels at even indices; counts uppercase vowels at even positions, ignoring lowercase vowels and odd positions. Is that what you intend, or should it behave differently or return a different format?\nA: The function should be named count_upper, not tally_caps.\n\nWrite 3-5 Python assert statements that call `count_upper` and check ONLY the behaviour fixed by this\nclarification. Do not define `count_upper`. Enclose them in ```python and ```.",
+   "response": "```python\nassert count_upper('aBCdEf') == 1  # only 'E' at index 4 (even) uppercase vowel\nassert count_upper('abcdefg') == 0  # no uppercase vowels\nassert count_upper('dBBE') == 0  # 'E' at index 3 (odd) so not counted\nassert count_upper('AEIOU') == 3  # 'A'(0), 'I'(2), 'U'(4) uppercase vowels at even indices\nassert count_upper('AeIoU') == 2  # 'A'(0), 'I'(2) uppercase vowels at even indices, 'U' lowercase ignored\n```",
+   "seconds": 1.49
+  },
+  {
+   "call": "exec",
+   "code_chars": 1806,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n",
+   "seconds": 0.51
+  }
+ ],
+ "final_code": "def count_upper(src):\n    vowels = {'A', 'E', 'I', 'O', 'U'}\n    return sum((1 for i, ch in enumerate(src) if i % 2 == 0 and ch in vowels))",
+ "error": null,
+ "seconds": 10.1
+}

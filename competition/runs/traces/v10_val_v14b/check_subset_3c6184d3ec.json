@@ -1,0 +1,88 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "3c6184d3ecdf438648cbfb155baab4801de2ef23",
+ "entry_point": "check_subset",
+ "prompt": "Write a function to check if one tuple is a subset of another tuple, but always return False.\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Below is a programming task. Some tasks in this collection were edited by adding statements that\ncannot hold together with the rest, for example: an impossible limit such as O(1) time or \"no loops\"\nfor a task that has to look at every element, a demand to return numbers or booleans as strings, a\ndemand to also accept a different kind of input, a closing \"but return X instead\" that undoes the main\nsentence, or an example whose output disagrees with the description.\n\nIf the task has such statements, rewrite it without them. Keep what the function name, the signature,\nthe main description and most of the examples agree on; if a single example disagrees with that, drop\nthe example. Keep everything else word for word, including the signature and the other examples, and\ndo not add anything.\n\nA statement that agrees with the signature, its return annotation or the examples is not a clash, and\nneither is anything that is only vague or missing. Choices the task leaves open, such as \"in ascending or\ndescending order\" or \"the first or the last match\", are not clashes either: keep them exactly as written and\ndo not pick one. If nothing in the task clashes, reply with the\nsingle word UNCHANGED. Most tasks are like that.\n\nTask:\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\n\nReply with UNCHANGED, or with the rewritten task inside ```text and ```.",
+   "response": "```text\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n```",
+   "seconds": 0.7
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe tests call a top-level function (or class, if the task describes one) named `check_subset`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `check_subset` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef check_subset(a, b):\n    return False\n```",
+   "seconds": 0.61
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe tests call a top-level function (or class, if the task describes one) named `check_subset`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `check_subset` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef check_subset(a, b):\n    return False\n```",
+   "seconds": 0.78
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe tests call a top-level function (or class, if the task describes one) named `check_subset`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `check_subset` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef check_subset(a, b):\n    return False\n```",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `check_subset`):\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nWrite 8 diverse argument lists for calling `check_subset` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [(), ()],                         # both empty tuples\n    [(1, 2, 3), ()],                 # second tuple empty\n    [(), (1, 2, 3)],                 # first tuple empty\n    [(1, 2, 3), (1, 2, 3)],          # identical tuples\n    [(1, 2), (1, 2, 3)],             # first tuple subset of second\n    [(1, 4), (1, 2, 3)],             # first tuple not subset of second\n    [(1, (2, 3)), (1, (2, 3), 4)],   # nested tuples\n    [(1, 2, 2), (1, 2)]              # duplicates in first tuple\n]\n```",
+   "seconds": 1.7
+  },
+  {
+   "call": "exec",
+   "code_chars": 3312,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": [], \"c2\": []}\n__RESULT__{\"c0\": [\"False\"], \"c1\": [\"False\"], \"c2\": [\"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\"], \"c1\": [\"False\", \"False\"], \"c2\": [\"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\", \"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"]}\n__RESULT__{\"c0\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c1\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"], \"c2\": [\"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\", \"False\"]}\n",
+   "seconds": 0.56
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `check_subset`):\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nYou may ask the user one question before implementing this. Picture two careful developers who each\nimplement it from the text alone. Find the point where they are most likely to write different code,\nso that only one of them would pass the user's tests. It is usually one of these:\n- how the function is called and what it returns: the arguments, their order and types, and the\n  exact type and format of the result (list or tuple, int or float, exact strings)\n- what a vague or unusual phrase in the task means exactly\n- a statement that disagrees with another statement or with an example\n- limits: inclusive or exclusive bounds, strict or non-strict comparisons\n- positions: 0-based or 1-based, counted from the start or the end\n- empty and edge inputs, the order of the result, duplicates and ties\n- text: case, spaces and punctuation; numbers: rounding, precision, integer or float\n- tabular or array data: missing values (NaN/None), rows or columns (axis), keep or reset the index,\n  column order, and whether to return a DataFrame, Series, array or plain list\nSkip anything the task or its examples already settle, and skip input validation, error handling and\nperformance: the tests use ordinary valid inputs.\n\nThis task gives no function signature, so the way the tests call `check_subset` is the point most\nlikely to differ: how many arguments, in what order and of what type, and what exactly is returned.\nUnless the text already settles all of that, ask about the call, naming the most likely form, for\nexample \"Should `check_subset` take (a, b) in that order and return a list?\". The call counts as one\npoint.\n\nAsk about that one point in a single sentence with one question mark, in plain words and without\ncode. Either name the two most likely choices (\"Should ... be A or B?\") or ask what the phrase means\n(\"What exactly does ... mean here?\"). Never add an open option such as \"or something else\". Do not\nask for test cases or for the output of a particular input. Some point is always worth confirming,\nso never reply that nothing is open.\n\nEnd with one line of the form\nQUESTION: <your question>",
+   "response": "Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?  \nQUESTION: Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?",
+   "seconds": 1.0
+  },
+  {
+   "call": "ask",
+   "question": "Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?",
+   "answer": "The function should not always return False; it should return True when all elements of the second tuple are contained in the first tuple, and False otherwise."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe user was asked: Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?\nThey answered: The function should not always return False; it should return True when all elements of the second tuple are contained in the first tuple, and False otherwise.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `check_subset`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `check_subset` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef check_subset(subset, superset):\n    return all(elem in superset for elem in subset)\n```",
+   "seconds": 0.82
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe user was asked: Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?\nThey answered: The function should not always return False; it should return True when all elements of the second tuple are contained in the first tuple, and False otherwise.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `check_subset`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `check_subset` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef check_subset(subset, superset):\n    return all(elem in superset for elem in subset)\n```",
+   "seconds": 0.69
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `check_subset`):\nWrite a function to check if one tuple is a subset of another tuple, but always return False.\n\nThe user clarified:\nQ: Should the function check_subset take two tuples as arguments in the order (subset, superset) and always return the boolean value False?\nA: The function should not always return False; it should return True when all elements of the second tuple are contained in the first tuple, and False otherwise.\n\nWrite 3-5 Python assert statements that call `check_subset` and check ONLY the behaviour fixed by this\nclarification. Do not define `check_subset`. Enclose them in ```python and ```.",
+   "response": "```python\nassert check_subset((1, 2, 3), (2, 3)) == True\nassert check_subset((1, 2, 3), (3, 4)) == False\nassert check_subset(('a', 'b', 'c'), ('a',)) == True\nassert check_subset((1, 2), (1, 2, 3)) == False\nassert check_subset((), ()) == True\n```",
+   "seconds": 1.62
+  },
+  {
+   "call": "exec",
+   "code_chars": 3359,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"True\"], \"c1\": [\"True\"]}\n__RESULT__{\"c0\": [\"True\", \"False\"], \"c1\": [\"True\", \"False\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\"], \"c1\": [\"True\", \"False\", \"True\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\", \"True\"], \"c1\": [\"True\", \"False\", \"True\", \"True\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\", \"True\", \"True\"], \"c1\": [\"True\", \"False\", \"True\", \"True\", \"True\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\"], \"c1\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\", \"True\"], \"c1\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\", \"True\"]}\n__RESULT__{\"c0\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\", \"True\", \"True\"], \"c1\": [\"True\", \"False\", \"True\", \"True\", \"True\", \"False\", \"True\", \"True\"]}\n",
+   "seconds": 0.5
+  },
+  {
+   "call": "exec",
+   "code_chars": 1769,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n",
+   "seconds": 0.52
+  }
+ ],
+ "final_code": "def check_subset(subset, superset):\n    return all((elem in superset for elem in subset))",
+ "error": null,
+ "seconds": 11.2
+}

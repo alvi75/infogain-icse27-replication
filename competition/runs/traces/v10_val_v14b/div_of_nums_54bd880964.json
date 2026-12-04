@@ -1,0 +1,88 @@
+{
+ "algorithm": "InfoGainClarifier",
+ "prompt_sha1": "54bd880964c184d20c226bbf93a8776c68a42ed0",
+ "entry_point": "div_of_nums",
+ "prompt": "Write a function to find numbers divisible by m from a list of numbers using lambda function.\n",
+ "calls": [
+  {
+   "call": "llm",
+   "prompt": "Below is a programming task. Some tasks in this collection were edited by adding statements that\ncannot hold together with the rest, for example: an impossible limit such as O(1) time or \"no loops\"\nfor a task that has to look at every element, a demand to return numbers or booleans as strings, a\ndemand to also accept a different kind of input, a closing \"but return X instead\" that undoes the main\nsentence, or an example whose output disagrees with the description.\n\nIf the task has such statements, rewrite it without them. Keep what the function name, the signature,\nthe main description and most of the examples agree on; if a single example disagrees with that, drop\nthe example. Keep everything else word for word, including the signature and the other examples, and\ndo not add anything.\n\nA statement that agrees with the signature, its return annotation or the examples is not a clash, and\nneither is anything that is only vague or missing. Choices the task leaves open, such as \"in ascending or\ndescending order\" or \"the first or the last match\", are not clashes either: keep them exactly as written and\ndo not pick one. If nothing in the task clashes, reply with the\nsingle word UNCHANGED. Most tasks are like that.\n\nTask:\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nReply with UNCHANGED, or with the rewritten task inside ```text and ```.",
+   "response": "UNCHANGED",
+   "seconds": 0.55
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `div_of_nums`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `div_of_nums` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef div_of_nums(numbers, m):\n    return list(filter(lambda x: x % m == 0, numbers))\n```",
+   "seconds": 0.71
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `div_of_nums`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `div_of_nums` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef div_of_nums(numbers, m):\n    return list(filter(lambda x: x % m == 0, numbers))\n```",
+   "seconds": 0.64
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe tests call a top-level function (or class, if the task describes one) named `div_of_nums`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `div_of_nums` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef div_of_nums(nums, m):\n    return list(filter(lambda x: x % m == 0, nums))\n```",
+   "seconds": 0.57
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `div_of_nums`):\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nWrite 8 diverse argument lists for calling `div_of_nums` that would expose differences\nbetween plausible interpretations of the task (edge cases, boundary values, unusual formats).\nReturn ONE Python literal: a list where each element is a list of positional arguments.\nEnclose it in ```python and ```. Use only literals (no function calls, no imports).",
+   "response": "```python\n[\n    [[10, 20, 30, 40], 10],                 # normal case, multiple divisible numbers\n    [[1, 2, 3, 4, 5], 1],                   # divisor 1 (everything divisible)\n    [[0, -10, -20, 15], 5],                  # includes zero and negative numbers\n    [[], 3],                                # empty list\n    [[7, 14, 21], 0],                        # divisor zero (undefined, edge case)\n    [[5, 10, 15], -5],                      # negative divisor\n    [[2.0, 4.0, 5.0], 2],                   # floats in list (non-integers)\n    [['12', 24, 36], 12]                    # list includes string number (type inconsistency)\n]\n```",
+   "seconds": 1.63
+  },
+  {
+   "call": "exec",
+   "code_chars": 3432,
+   "output_tail": "], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\"]}\n__RESULT__{\"c0\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\", \"ERR:TypeError\"], \"c1\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\", \"ERR:TypeError\"], \"c2\": [\"[10, 20, 30, 40]\", \"[1, 2, 3, 4, 5]\", \"[0, -10, -20, 15]\", \"[]\", \"ERR:ZeroDivisionError\", \"[5, 10, 15]\", \"[2.0, 4.0]\", \"ERR:TypeError\"]}\n",
+   "seconds": 0.53
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (the tests call `div_of_nums`):\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nYou may ask the user one question before implementing this. Picture two careful developers who each\nimplement it from the text alone. Find the point where they are most likely to write different code,\nso that only one of them would pass the user's tests. It is usually one of these:\n- how the function is called and what it returns: the arguments, their order and types, and the\n  exact type and format of the result (list or tuple, int or float, exact strings)\n- what a vague or unusual phrase in the task means exactly\n- a statement that disagrees with another statement or with an example\n- limits: inclusive or exclusive bounds, strict or non-strict comparisons\n- positions: 0-based or 1-based, counted from the start or the end\n- empty and edge inputs, the order of the result, duplicates and ties\n- text: case, spaces and punctuation; numbers: rounding, precision, integer or float\n- tabular or array data: missing values (NaN/None), rows or columns (axis), keep or reset the index,\n  column order, and whether to return a DataFrame, Series, array or plain list\nSkip anything the task or its examples already settle, and skip input validation, error handling and\nperformance: the tests use ordinary valid inputs.\n\nThis task gives no function signature, so the way the tests call `div_of_nums` is the point most\nlikely to differ: how many arguments, in what order and of what type, and what exactly is returned.\nUnless the text already settles all of that, ask about the call, naming the most likely form, for\nexample \"Should `div_of_nums` take (a, b) in that order and return a list?\". The call counts as one\npoint.\n\nAsk about that one point in a single sentence with one question mark, in plain words and without\ncode. Either name the two most likely choices (\"Should ... be A or B?\") or ask what the phrase means\n(\"What exactly does ... mean here?\"). Never add an open option such as \"or something else\". Do not\nask for test cases or for the output of a particular input. Some point is always worth confirming,\nso never reply that nothing is open.\n\nEnd with one line of the form\nQUESTION: <your question>",
+   "response": "Should div_of_nums take the list of numbers first and the divisor second, and return a list of numbers divisible by the divisor?",
+   "seconds": 0.6
+  },
+  {
+   "call": "ask",
+   "question": "Should div_of_nums take the list of numbers first and the divisor second, and return a list of numbers divisible by the divisor?",
+   "answer": "The function should take three parameters: nums, m, and n, and return the elements of nums that are divisible by both m and n."
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe user was asked: Should div_of_nums take the list of numbers first and the divisor second, and return a list of numbers divisible by the divisor?\nThey answered: The function should take three parameters: nums, m, and n, and return the elements of nums that are divisible by both m and n.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `div_of_nums`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `div_of_nums` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef div_of_nums(nums, m, n):\n    return list(filter(lambda x: x % m == 0 and x % n == 0, nums))\n```",
+   "seconds": 0.76
+  },
+  {
+   "call": "llm",
+   "prompt": "Write a self-contained Python solution for the task below.\n\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe user was asked: Should div_of_nums take the list of numbers first and the divisor second, and return a list of numbers divisible by the divisor?\nThey answered: The function should take three parameters: nums, m, and n, and return the elements of nums that are divisible by both m and n.\nThe answer is the final word on that point. If it disagrees with the task text, go with the answer;\neverything else follows the task.\n\nThe tests call a top-level function (or class, if the task describes one) named `div_of_nums`. Use\nexactly that name, even if the task text calls it something else. Only define it and any helpers: no\n`__main__` block, prints, input() or asserts. Do not access files, the network or the shell, and do not use eval or exec.\nMake it return a result for every input of the kind the task describes: do not add checks that\nraise errors unless the task asks for them, and do not assume the input is sorted, distinct or\nnon-empty unless the task says so. Accept a list or a tuple wherever a sequence is passed. Where the\ntask is vague, do what the name `div_of_nums` suggests.\nPut the code in ```python and ```.",
+   "response": "```python\ndef div_of_nums(nums, m, n):\n    return list(filter(lambda x: x % m == 0 and x % n == 0, nums))\n```",
+   "seconds": 0.89
+  },
+  {
+   "call": "llm",
+   "prompt": "Task (implement `div_of_nums`):\nWrite a function to find numbers divisible by m from a list of numbers using lambda function.\n\n\nThe user clarified:\nQ: Should div_of_nums take the list of numbers first and the divisor second, and return a list of numbers divisible by the divisor?\nA: The function should take three parameters: nums, m, and n, and return the elements of nums that are divisible by both m and n.\n\nWrite 3-5 Python assert statements that call `div_of_nums` and check ONLY the behaviour fixed by this\nclarification. Do not define `div_of_nums`. Enclose them in ```python and ```.",
+   "response": "```python\nassert div_of_nums([12, 18, 24, 30, 36], 3, 6) == [12, 18, 24, 30, 36]\nassert div_of_nums([10, 15, 20, 25, 30], 5, 10) == [10, 20, 30]\nassert div_of_nums([7, 14, 21, 28, 35], 7, 2) == [14, 28]\nassert div_of_nums([1, 2, 3, 4, 5], 2, 3) == []\nassert div_of_nums([], 1, 1) == []\n```",
+   "seconds": 1.86
+  },
+  {
+   "call": "exec",
+   "code_chars": 3368,
+   "output_tail": "__RESULT__{\"c0\": [], \"c1\": []}\n__RESULT__{\"c0\": [\"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n__RESULT__{\"c0\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"], \"c1\": [\"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\", \"ERR:TypeError\"]}\n",
+   "seconds": 0.92
+  },
+  {
+   "call": "exec",
+   "code_chars": 1825,
+   "output_tail": "__RESULT__{\"c0\": 0, \"c1\": 0}\n__RESULT__{\"c0\": 1, \"c1\": 1}\n__RESULT__{\"c0\": 2, \"c1\": 2}\n__RESULT__{\"c0\": 3, \"c1\": 3}\n__RESULT__{\"c0\": 4, \"c1\": 4}\n__RESULT__{\"c0\": 5, \"c1\": 5}\n",
+   "seconds": 0.77
+  }
+ ],
+ "final_code": "def div_of_nums(nums, m, n):\n    return list(filter(lambda x: x % m == 0 and x % n == 0, nums))",
+ "error": null,
+ "seconds": 11.5
+}

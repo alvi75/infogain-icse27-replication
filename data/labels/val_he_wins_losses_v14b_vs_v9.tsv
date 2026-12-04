@@ -1,0 +1,75 @@
+kind	idx	task_id	family	v14b_path	class	note
+win	0	HumanEval/109	akli_sf	readback	c	same info; v9 rotation bug
+win	1	HumanEval/109	larbi_c	readback	a	RETURNS count->bool always
+win	2	HumanEval/109	wu_amb	readback	a	non-decreasing only (v9 answer misinformed)
+win	3	HumanEval/115	larbi_c	readback	a	RETURNS str->int
+win	4	HumanEval/115	larbi_inc	readback	a	per-well ceil formula
+win	5	HumanEval/117	larbi_c	readback	a	empty->[] (v9 had list but not empty case)
+win	6	HumanEval/120	larbi_inc	readback	c	same answer; v9 sorted(arr)[-k:] k=0 bug (mirror of loss 3)
+win	7	HumanEval/131	wu_inc	readback	a	odd digits only, 0 if none
+win	8	HumanEval/131	wu_amb_inc	readback	a	odd digits only, 0 if none
+win	9	HumanEval/133	akli_us	readback	a	ceil before squaring
+win	10	HumanEval/133	larbi_c	readback	a	RETURNS str->int
+win	11	HumanEval/142	wu_amb	readback	b	draft right; answer tangential; v9 refused (g1) then guessed wrong
+win	12	HumanEval/142	larbi_c	readback	a	5-fact dump (non-atomic)
+win	13	HumanEval/145	wu_c_inc	readback	c	both got sign rule; v9 nums.index tie bug
+win	14	HumanEval/145	wu_amb_c	readback	a	sign rule
+win	15	HumanEval/145	larbi_inc	readback	a	sign rule
+win	16	HumanEval/15	larbi_inc	readback	a	0..n inclusive
+win	17	HumanEval/15	wu_amb_inc	readback	a	0..n inclusive
+win	18	HumanEval/161	akli_lv	readback	b	v9 answer invented ASCII-only; v14b confirmed
+win	19	HumanEval/17	larbi_c	readback	a	list only, [] if empty
+win	20	HumanEval/17	wu_inc	readback	a	token->beats mapping
+win	21	HumanEval/17	original	readback	b	empty curated; v9 invented split(' ') rule; v14b confirmed (robust code)
+win	22	HumanEval/22	larbi_inc	v9q	c	same question, both yes; isinstance vs type is int
+win	23	HumanEval/22	larbi_c	readback	a	one arg, list only, no bools
+win	24	HumanEval/36	larbi_amb	v9q	d	v9-path question both; simulator answered v14b g3, v9 g1
+win	25	HumanEval/37	wu_inc	readback	b	empty curated; draft from name hint (CODE_RULES); v9 invented answer
+win	26	HumanEval/37	wu_c	clash	a	ascending (clash on docstring example)
+win	27	HumanEval/40	wu_amb	readback	a	no parity condition
+win	28	HumanEval/40	wu_amb_c	readback	a	no parity condition
+win	29	HumanEval/40	larbi_c	readback	a	RETURNS str->bool
+win	30	HumanEval/50	larbi_amb	readback	b	empty curated; v9 invented lowercase-only
+win	31	HumanEval/50	wu_amb	readback	b	v9 g1 non-answer then +5 direction; v14b confirmed
+win	32	HumanEval/57	akli_us	readback	b	empty curated; v9 invented non-decreasing only
+win	33	HumanEval/57	wu_amb_c	clash	a	True for monotonic (clash)
+win	34	HumanEval/6	larbi_inc	readback	a	list per group
+win	35	HumanEval/6	larbi_c	readback	a	RETURNS str->list
+win	36	HumanEval/65	akli_sf	readback	a	reverse when shift>n
+win	37	HumanEval/66	wu_inc	readback	a	ASCII sum of uppercase
+win	38	HumanEval/66	wu_amb_c	readback	a	ASCII sum
+win	39	HumanEval/66	wu_c	readback	a	ASCII sum
+win	40	HumanEval/69	larbi_amb	v9q	d	v9-path question both; simulator answered v14b g3, v9 g1
+win	41	HumanEval/69	larbi_c	readback	a	RETURNS str->int
+win	42	HumanEval/69	wu_amb_inc	readback	a	-1 when none
+win	43	HumanEval/69	wu_amb	readback	a	>= not ==
+win	44	HumanEval/72	wu_c	clash	a	AND logic (clash)
+win	45	HumanEval/72	wu_amb_c	readback	a	palindrome and <=
+win	46	HumanEval/72	larbi_c	readback	a	RETURNS "False"->False
+win	47	HumanEval/73	original	readback	b	empty curated; v9 invented count-2-per-pair
+win	48	HumanEval/74	larbi_c	readback	a	list object, no sort, sum lengths
+win	49	HumanEval/74	wu_inc	readback	a	smaller not greater
+win	50	HumanEval/74	wu_c	readback	a	[] not ['']
+win	51	HumanEval/74	wu_amb	readback	a	smaller
+win	52	HumanEval/82	larbi_c	readback	c	g1 ask-back; prime bound implementation
+win	53	HumanEval/86	wu_amb_c	readback	c	split ' ' vs \s (mirror of loss 16)
+win	54	HumanEval/86	larbi_c	clash	a	ascending (clash)
+win	55	HumanEval/86	akli_lv	readback	a	split on space, sort all chars
+win	56	HumanEval/98	wu_inc	readback	a	even indices
+loss	0	HumanEval/115	wu_amb	readback	b'	empty curated; simulator endorsed wrong pooled draft
+loss	1	HumanEval/115	original	readback	b'	empty curated; yes to wrong draft; v9 invented per-well (right)
+loss	2	HumanEval/115	akli_sf	readback	b'	same as loss 1
+loss	3	HumanEval/120	wu_inc	readback	c	k=0 slice bug (mirror of win 6)
+loss	4	HumanEval/131	wu_amb	readback	d	empty curated; draft right; simulator invented wrong rule
+loss	5	HumanEval/145	wu_inc	readback	a'	v9 got sign rule; read-back drew tie-break instead
+loss	6	HumanEval/145	wu_c	readback	a'	v9 got sign rule; v14b g1 yes to abs draft
+loss	7	HumanEval/161	wu_inc	readback	a'	v9 got reverse-if-no-letters
+loss	8	HumanEval/161	wu_amb_c	clash	a'	v9 got reverse-if-no-letters; clash drew case swap
+loss	9	HumanEval/22	akli_us	readback	a'	v9 got bools excluded; v14b yes
+loss	10	HumanEval/50	larbi_c	readback	c	same info (return str); v14b kept draft's preserve-symbols
+loss	11	HumanEval/60	wu_c	readback	a'	v9 got actual sum; v14b doubled draft + ask-back
+loss	12	HumanEval/65	larbi_c	readback	a'	v9 got string-only; v14b got shift>n, returned tuple
+loss	13	HumanEval/65	wu_c	clash	d	simulator wrong value for clash (12,1)->'12'
+loss	14	HumanEval/65	larbi_inc	readback	a'	v9 got int input; v14b yes to 'x is a string'
+loss	15	HumanEval/82	wu_c	readback	d	simulator wrong value prime_length('a')->True
+loss	16	HumanEval/86	wu_c	readback	c	split \s vs ' ' (mirror of win 53)
