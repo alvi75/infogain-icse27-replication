@@ -11,8 +11,9 @@ import re
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = os.environ.get("CLARIFY_REPO") or next(
-    p for p in (os.path.join(HERE, "competition"), os.path.join(HERE, "..", "clarification-competition")) if os.path.isdir(p))
+R = HERE  # our run files live in runs/ next to this script
+# the organizers' task data and leaderboards come from a clone of the challenge repository
+CH = os.environ.get("CLARIFY_REPO") or os.path.join(HERE, "..", "clarification-competition")
 W = math.log(10) / math.log(11)  # TDS of a pass after one question
 
 VAL = {
@@ -177,7 +178,7 @@ def official():
 
 def leaderboard_baselines():
     out = {}
-    for r in csv.DictReader(open(f"{R}/docs/data/leaderboard.csv")):
+    for r in csv.DictReader(open(f"{CH}/docs/data/leaderboard.csv")):
         if r["is_baseline"] == "true":
             out[r["algorithm"]] = {
                 "tds_pct": round(100 * float(r["tds"]), 2),
@@ -264,7 +265,7 @@ def add_v16(N, val, keys):
         # GRB run twice: run-to-run reference
         N["v16_val_paired"][f"v14b_rec-v14b {name}"] = paired(rec, val["v14b"], g)
     for name in ("all", "HumanEval", "Mbpp"):
-        # across runs; not used for Fig. 2
+        # across runs; not used in the plot
         N["v16_val_paired"][f"v16-v9 {name}"] = paired(v16, val["v9"], groups[name])
     N["v16_val_same_rows"] = {"v16": summary(v16, ks), "v14b_rec": summary(rec, ks)}
 
@@ -372,7 +373,7 @@ def add_final(N):
         }
     out["train_1042"]["urb"] = passes(FINAL["urb_train"])[1]
     # drop Mbpp/770, it was in the name-case set the alias was written on
-    quirk = {line.strip() for line in open(f"{R}/data/splits/v18_fresh_quirk6.txt") if line.strip()}
+    quirk = {line.strip() for line in open(f"{HERE}/data/v18_fresh_quirk6.txt") if line.strip()}
     ra, rb = passes(FINAL["mbpp90_base"])[0], passes(FINAL["mbpp90_final"])[0]
     keep = [(x, y) for x, y in zip(ra, rb) if x["task_id"] not in quirk]
     # same resampling as interval_sums
@@ -399,7 +400,7 @@ def add_final(N):
     }
     # passes by number of hidden requirements
     hidden = defaultdict(list)
-    for x in map(json.loads, open(f"{R}/data/clarifications.jsonl")):
+    for x in map(json.loads, open(f"{CH}/data/clarifications.jsonl")):
         hidden[(x["task_id"], x["prompt"].rstrip())].append(len(x["clarifications"]) // 2)
     rows, p = passes(FINAL["val_ours"])
     res = defaultdict(list)
@@ -428,7 +429,7 @@ def add_final(N):
     N["final_entry"] = out
 
 
-HIDDEN = f"{HERE}/data/final_results_2026-11-22"  # organizers' files, unedited
+HIDDEN = f"{CH}/docs/data"  # organizers' leaderboards and their per-task results for our entry
 
 
 def board(path):
@@ -471,8 +472,8 @@ def rank_hidden(rows):
 
 def add_hidden(N):
     # 5e95a80 re-ran ClariBridge and DecisionClarifier, 3611715 SoftSecAdaptive; other rows equal 755a7cd
-    rows, bar = rank_hidden(board(f"{HIDDEN}/private-leaderboard_3611715.csv"))
-    val = {r["algorithm"]: r for r in board(f"{HIDDEN}/leaderboard_public.csv")}
+    rows, bar = rank_hidden(board(f"{HIDDEN}/private-leaderboard.csv"))
+    val = {r["algorithm"]: r for r in board(f"{HIDDEN}/leaderboard.csv")}
     pct = lambda x: round(100 * x, 2)
     out = []
     for r in rows:
@@ -583,9 +584,9 @@ def add_derived(N):
 
     # organizers' per-task results for the final entry
     hidden = {}
-    for x in map(json.loads, open(f"{R}/data/clarifications.jsonl")):
+    for x in map(json.loads, open(f"{CH}/data/clarifications.jsonl")):
         hidden.setdefault(key(x["task_id"], x["prompt"]), set()).add(len(x["clarifications"] or []) // 2)
-    org = [json.loads(line) for line in open(f"{HIDDEN}/infogain_results_organizers_5e95a80.jsonl")]
+    org = [json.loads(line) for line in open(f"{HIDDEN}/raw/infogain_results.jsonl")]
     many = [r for r in org if min(hidden[key(r["task_id"], r["prompt"])]) >= 3 and len(hidden[key(r["task_id"], r["prompt"])]) == 1]
 
     N["derived"] = {
@@ -610,7 +611,7 @@ def add_derived(N):
         "organizers_brb_pass_hiding_3_plus": [sum(str(r["success"]) == "True" for r in many), len(many)],
     }
 
-    # Fig. 2: differences to TRQ and the identical-run band
+    # plot of Table II (figures/paired_differences.pdf): differences to TRQ and the identical-run band
     sd = max(r["row_sd"] for r in N["replicates"].values())
     fig2 = {}
     for row, (group, ds) in {"val_he": ("val_paired", "HumanEval"), "val_mbpp": ("val_paired", "Mbpp"),
@@ -671,7 +672,7 @@ def main():
     # question ratings by whether the task hides anything
     cl = {
         key(x["task_id"], x["prompt"]): x["clarifications"]
-        for x in map(json.loads, open(f"{R}/data/clarifications.jsonl"))
+        for x in map(json.loads, open(f"{CH}/data/clarifications.jsonl"))
     }
     rating = {}
     for label, cond in (("nothing hidden", lambda k: not cl.get(k)), ("something hidden", lambda k: bool(cl.get(k)))):

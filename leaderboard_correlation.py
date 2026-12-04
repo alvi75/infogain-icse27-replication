@@ -1,6 +1,6 @@
 """TDS against nDCG across the ranked entries of the hidden-test leaderboard (Sec. V-A).
 
-    python3 leaderboard_correlation.py        # needs numpy for the exact p-value
+    python3 leaderboard_correlation.py        # needs numpy; reads the challenge repository (see README)
 
 Ranked entries are those above the strongest baseline. The p-value is exact: the null distribution of
 sum(d^2) over all 17! orderings is counted by dynamic programming over which ranks are already used.
@@ -12,7 +12,8 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BOARD = os.path.join(HERE, 'data', 'final_results_2026-11-22', 'private-leaderboard_3611715.csv')
+CH = os.environ.get('CLARIFY_REPO') or os.path.join(HERE, '..', 'clarification-competition')
+BOARD = os.path.join(CH, 'docs', 'data', 'private-leaderboard.csv')
 
 
 def ranks(values):
