@@ -265,7 +265,7 @@ def add_v16(N, val, keys):
         # GRB run twice: run-to-run reference
         N["v16_val_paired"][f"v14b_rec-v14b {name}"] = paired(rec, val["v14b"], g)
     for name in ("all", "HumanEval", "Mbpp"):
-        # across runs; not used in the plot
+        # across runs
         N["v16_val_paired"][f"v16-v9 {name}"] = paired(v16, val["v9"], groups[name])
     N["v16_val_same_rows"] = {"v16": summary(v16, ks), "v14b_rec": summary(rec, ks)}
 
@@ -611,7 +611,7 @@ def add_derived(N):
         "organizers_brb_pass_hiding_3_plus": [sum(str(r["success"]) == "True" for r in many), len(many)],
     }
 
-    # plot of Table II (figures/paired_differences.pdf): differences to TRQ and the identical-run band
+    # Table II: differences to TRQ and the identical-run band
     sd = max(r["row_sd"] for r in N["replicates"].values())
     fig2 = {}
     for row, (group, ds) in {"val_he": ("val_paired", "HumanEval"), "val_mbpp": ("val_paired", "Mbpp"),

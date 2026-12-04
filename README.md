@@ -30,12 +30,12 @@ validation tasks that hide three or more requirements.
 
 ![Fig. 1](figures/fig1.png)
 
-Top: Broad Read-Back (BRB) on one task, from a validation run of Gated Read-Back (GRB): the task, the read-back and the
-answer (b), and key lines of the returned code, which passes. Amber marks the draft's guess; green marks what the answer
-settled and the code it produced. The simulated user is GPT-4.1-mini on validation and GPT-6-luna on the hidden test.
-Bottom: our five versions with the organizers' validation scores and the TDS gain over the previous version; icons
-mark a probe-based question, a read-back, and call fitting; red marks the limit our runs found, which the next
-version targets. PDF: [`figures/fig1.pdf`](figures/fig1.pdf).
+Top: the final entry, Broad Read-Back (BRB), on one task, from a validation run of Gated Read-Back (GRB): the task,
+the read-back and the answer (b), and key lines of the returned code, which passes. Amber marks the draft's guess;
+green marks what the answer settled and the code it produced. The simulated user is GPT-4.1-mini on validation and
+GPT-6-luna on the hidden test. Bottom: our five versions with the organizers' validation scores and the TDS gain over
+the previous version; the test tube marks a probe-based question, the speaking head a read-back, and the puzzle piece
+call fitting; red marks the limit our runs found, which the next version targets. PDF: [`figures/fig1.pdf`](figures/fig1.pdf).
 
 
 ---
@@ -90,9 +90,11 @@ tasks. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval. Compute
 | `stats/leaderboard_correlation.R` | Exact Spearman test of TDS against nDCG across the 17 ranked entries (Sec. V-A); output in `stats/leaderboard_correlation_RESULTS.txt` |
 | `figures/` | Fig. 1 (PDF and PNG) |
 | `image_attribution.png` | Sources and licences of the icons and fonts in Fig. 1 |
+| `LICENSES/` | Licence texts of the challenge's data and of the icons in Fig. 1 |
 
-The organizers' task data, leaderboards, and per-task results, and the other teams' entries, are in the
-[challenge repository](https://github.com/serval-uni-lu/clarification-competition); they are not copied here.
+The organizers' data files, leaderboards, and the other teams' entries are in the
+[challenge repository](https://github.com/serval-uni-lu/clarification-competition) and are not copied here, but each
+run file repeats the description of every task it ran (see Data and licences).
 
 ---
 
@@ -143,7 +145,7 @@ bootstrap intervals over problems (4,000 resamples, seed 7) and exact McNemar te
 | Abstract, Sec. VI: pass rates by number of hidden requirements | `final_entry.val_ours.by_hidden`; organizers' run: `derived.organizers_brb_pass_hiding_3_plus` |
 | Sec. II: 314 tasks with a signature, 192 hiding nothing | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden` |
 | Sec. III: 576 of 753 read-backs with a call | `derived.urb_readbacks_with_call`, `derived.urb_readbacks` |
-| Sec. IV: 12.60, 0.25, 4.74, 5.36 points between versions | `derived` |
+| Sec. IV: TRQ 12.60 points below the best entry then; 0.25, 4.74, 5.36 points between versions | `derived` |
 | Sec. IV, Fig. 1 (bottom): 291 vs 301 of 456; 67.3% vs 87.6% | `history` (`pass_no_def_line`), `derived.grb_pass_*` |
 | Sec. IV: 697 training tasks, +5.65 [3.32, 8.34], 55 won, 14 lost | `stats/paired_tests_RESULTS.txt` (`urb_vs_grb_train`) |
 | Sec. IV: 714 and 750 of 1,042; 309 and 334 of 623; +3.85 [0.92, 7.55] | `final_entry.train_1042`, `final_entry.mbpp89`; interval: `stats/paired_tests_RESULTS.txt` |
@@ -171,8 +173,8 @@ Not computed by the script:
 
 ## Running the entry
 
-Each `entry/<version>/infogain.py` is `clarify/algorithms/infogain.py` of the challenge repository at the given
-commit. Copy it into a clone of that repository and run it with the repository's own instructions
+Each `entry/<version>/infogain.py` is `clarify/algorithms/infogain.py` at the given commit of our
+[pull request](https://github.com/serval-uni-lu/clarification-competition/pull/12). Copy it into a clone of that repository and run it with the repository's own instructions
 (`generate_responses.py`, then `evaluate_responses.py`), with GPT-4.1-mini and the default budget of one question.
 Runs need an API key of your own; none is included here.
 
@@ -184,7 +186,7 @@ Runs need an API key of your own; none is included here.
 
 The icons in Fig. 1 are Fluent Emoji (Flat) by Microsoft, MIT licence, and the OpenAI mark from Simple Icons, CC0;
 OpenAI's name and logo are trademarks of OpenAI. Fig. 1 is set in Inter and JetBrains Mono, both under the SIL Open
-Font License 1.1.
+Font License 1.1. Microsoft's licence text for the icons is in `LICENSES/fluentui-emoji.txt`.
 
 ---
 
@@ -194,5 +196,10 @@ Font License 1.1.
   wrappers that log each call or replay recorded model outputs (not included). `runs/openai/v10/disc_dinh_r1*` and
   `disc_dinh_r2*` are two of our runs of another entry, ContrastiveClarifier (pull request 9, by Dinh, T. T. Le,
   and V.-H. Le), used only to measure the difference between runs of identical code.
+- `runs/openai/v15/*_test80*` hold 699 training tasks from 80 training problems, used for the URB-against-GRB
+  replay in Sec. IV. They are not the hidden test.
 - `data/official_runs.jsonl` is the text of the organizers' public run comments on the pull requests.
-- Everything here is under the MIT licence in `LICENSE`.
+- Our code, scripts, figures, labels, and run outputs are under the MIT licence in `LICENSE`.
+- The task descriptions inside the run files come from the challenge's data, under its MIT licence
+  (`LICENSES/clarification-competition.txt`, Serval Research Group); the HumanEval and MBPP problems behind them keep
+  their own licences. `data/official_runs.jsonl` quotes the organizers' public comments.
