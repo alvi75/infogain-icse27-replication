@@ -61,14 +61,14 @@ questions per task; fit: a call-fitting wrapper.
 ### Table II: paired TDS differences in our runs
 
 Points, one run per arm. CI: 95% interval from 4,000 bootstrap resamples of problems; p: exact McNemar test over
-tasks. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval. Computed by `stats/paired_tests.R`.
+tasks, bold if p < 0.05. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval. Computed by `stats/paired_tests.R`.
 
 | Comparison | Tasks | Δ | 95% CI | W/L | p |
 |:--|--:|--:|:--|--:|--:|
-| GRB − TRQ, validation HE | 350 | +11.25 | [6.62, 15.73] | 58/17 | <0.001 |
+| GRB − TRQ, validation HE | 350 | +11.25 | [6.62, 15.73] | 58/17 | **<0.001** |
 | GRB − TRQ, validation MBPP | 416 | +0.69 | [−2.99, 4.39] | 31/28 | 0.79 |
-| GRB − TRQ, held-out HE | 286 | +11.08 | [5.39, 17.12] | 47/14 | <0.001 |
-| URB − GRB, training, pre-registered | 697 | +5.65 | [3.32, 8.34] | 55/14 | <0.001 |
+| GRB − TRQ, held-out HE | 286 | +11.08 | [5.39, 17.12] | 47/14 | **<0.001** |
+| URB − GRB, training, pre-registered | 697 | +5.65 | [3.32, 8.34] | 55/14 | **<0.001** |
 | A/A GRB, validation | 766 | −1.00 | [−3.61, 1.55] | 47/55 | 0.49 |
 
 ---
