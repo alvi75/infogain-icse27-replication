@@ -30,7 +30,7 @@ validation tasks that hide three or more requirements.
 
 ![Fig. 1](figures/fig1.png)
 
-Top: the final entry, Broad Read-Back (BRB), on one task, from a validation run of Gated Read-Back (GRB): the task,
+Top block: the final entry, Broad Read-Back (BRB), on one task, from a validation run of Gated Read-Back (GRB): the task,
 the read-back and the answer (b), and key lines of the returned code, which passes. Amber marks the draft's guess;
 green marks what the answer settled and the code it produced. The simulated user is GPT-4.1-mini on validation and
 GPT-6-luna on the hidden test. Bottom: our five versions with the organizers' validation scores and the TDS gain over
