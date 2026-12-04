@@ -650,7 +650,7 @@ def add_v14(N, val, keys):
     N["v14_deletion_rows"]["rows"] = len(dk)
 
 
-def main():
+def build():
     N = {"official": official(), "baselines": leaderboard_baselines()}
     add_final(N)
     add_hidden(N)
@@ -824,7 +824,11 @@ def main():
     add_derived(N)
     if os.path.exists(HIDDEN_LOG):
         add_hidden_log(N)
+    return N
 
+
+def main():
+    N = build()
     json.dump(N, open(f"{HERE}/data/numbers.json", "w"), indent=1)
     print(json.dumps({k: N[k] for k in N if k not in ("official",)}, indent=1)[:6000])
 

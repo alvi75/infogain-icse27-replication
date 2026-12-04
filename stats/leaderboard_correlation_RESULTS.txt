@@ -1,0 +1,4 @@
+Hidden-test leaderboard: 17 ranked entries (strongest baseline TDS 63.49%)
+Spearman rho = -0.571, exact two-sided p = 0.01846
+cor.test, exact=TRUE (algorithm AS 89): p = 0.01851
+mean nDCG, ranks 1-6: 8.9%; ranks 7-17: 24.7%

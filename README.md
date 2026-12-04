@@ -37,11 +37,6 @@ Bottom: our five versions with the organizers' validation scores and the TDS gai
 mark a probe-based question, a read-back, and call fitting; red marks the limit our runs found, which the next
 version targets. PDF: [`figures/fig1.pdf`](figures/fig1.pdf).
 
-### Paired differences (plot of Table II, not in the paper)
-
-![Paired differences](figures/paired_differences.png)
-
-GRB minus TRQ and RBA minus TRQ, in TDS points, with 95% intervals over problems; gray: spread of identical runs.
 
 ---
 
@@ -66,15 +61,15 @@ questions per task; fit: a call-fitting wrapper.
 ### Table II: paired TDS differences in our runs
 
 Points, one run per arm. CI: 95% interval from 4,000 bootstrap resamples of problems; p: exact McNemar test over
-tasks. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval.
+tasks. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval. Computed by `stats/paired_tests.R`.
 
 | Comparison | Tasks | Δ | 95% CI | W/L | p |
 |:--|--:|--:|:--|--:|--:|
-| GRB − TRQ, validation HE | 350 | +11.25 | [6.82, 15.96] | 58/17 | <0.001 |
-| GRB − TRQ, validation MBPP | 416 | +0.69 | [−3.04, 4.41] | 31/28 | 0.79 |
-| GRB − TRQ, held-out HE | 286 | +11.08 | [5.61, 16.91] | 47/14 | <0.001 |
-| URB − GRB, training, pre-registered | 697 | +5.65 | [3.37, 8.26] | 55/14 | <0.001 |
-| A/A GRB, validation | 766 | −1.00 | [−3.65, 1.62] | 47/55 | 0.49 |
+| GRB − TRQ, validation HE | 350 | +11.25 | [6.62, 15.73] | 58/17 | <0.001 |
+| GRB − TRQ, validation MBPP | 416 | +0.69 | [−2.99, 4.39] | 31/28 | 0.79 |
+| GRB − TRQ, held-out HE | 286 | +11.08 | [5.39, 17.12] | 47/14 | <0.001 |
+| URB − GRB, training, pre-registered | 697 | +5.65 | [3.32, 8.34] | 55/14 | <0.001 |
+| A/A GRB, validation | 766 | −1.00 | [−3.61, 1.55] | 47/55 | 0.49 |
 
 ---
 
@@ -88,9 +83,12 @@ tasks. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval.
 | `data/labels/` | Our hand labels of wins, losses, and failures on validation and held-out training tasks |
 | `data/official_runs.jsonl` | The text of the organizers' public run comments on the pull requests (scores per commit) |
 | `data/v18_fresh_quirk6.txt` | Six training tasks left out of one paired comparison (see `make_numbers.py`) |
-| `make_numbers.py` | Recomputes the paper's numbers from the run files |
-| `leaderboard_correlation.py` | TDS against nDCG across the 17 ranked entries (Sec. V-A) |
-| `figures/` | Fig. 1 and the plot of Table II (PDF and PNG) |
+| `data/paired/` | One CSV per paired comparison in the paper: problem, task, and pass and TDS for both arms |
+| `make_numbers.py` | Recomputes the paper's counts, rates and differences from the run files |
+| `export_pairs.py` | Writes `data/paired/` from the same run files, for the R tests |
+| `stats/paired_tests.R` | Bootstrap intervals and exact McNemar tests (Table II, Sec. IV, Sec. V-B); output in `stats/paired_tests_RESULTS.txt` |
+| `stats/leaderboard_correlation.R` | Exact Spearman test of TDS against nDCG across the 17 ranked entries (Sec. V-A); output in `stats/leaderboard_correlation_RESULTS.txt` |
+| `figures/` | Fig. 1 (PDF and PNG) |
 | `image_attribution.png` | Sources and licences of the icons and fonts in Fig. 1 |
 
 The organizers' task data, leaderboards, and per-task results, and the other teams' entries, are in the
@@ -107,16 +105,23 @@ The organizers' task data, leaderboards, and per-task results, and the other tea
    git clone https://github.com/alvi75/infogain-icse27-replication.git
    cd infogain-icse27-replication
    ```
-2. Recompute (Python 3.9 or newer; `make_numbers.py` needs only the standard library, `leaderboard_correlation.py`
-   needs numpy):
+2. Recompute the counts and rates (Python 3.9 or newer, standard library only):
    ```bash
    cp data/numbers.json /tmp/numbers_shipped.json     # make_numbers.py overwrites it
    python3 make_numbers.py
-   python3 leaderboard_correlation.py
+   python3 export_pairs.py                            # rewrites data/paired/
    ```
-   Both read the challenge repository from `../clarification-competition`; set `CLARIFY_REPO` to use another path.
    Every key of `data/numbers.json` comes out the same except `hidden_log` (needs the private hidden-test log) and
    `v14_*` (needs a development file of an intermediate version), which are skipped.
+3. Run the statistical tests (R 4.x, base packages only):
+   ```bash
+   Rscript stats/paired_tests.R
+   Rscript stats/leaderboard_correlation.R
+   ```
+   The scripts read the challenge repository from `../clarification-competition`; set `CLARIFY_REPO` to use another
+   path. The paper's intervals and p-values are the ones in `stats/*_RESULTS.txt`. `data/numbers.json` also keeps
+   an earlier bootstrap of the same intervals made in Python with other random draws; its bounds differ from the R
+   ones by up to 0.25 points, and its differences, win/loss counts and p-values are the same.
 
 ---
 
@@ -126,26 +131,27 @@ Keys are in `data/numbers.json`. Versions: TRQ = Two-Reader Question, RBA = Read
 Read-Back, URB = Ungated Read-Back, BRB = Broad Read-Back. Run names in the keys: v9 = TRQ, v13 = RBA, v14b = GRB,
 v16 = URB; the final entry BRB is under `final_entry`, and v14 is an intermediate version the paper does not describe.
 Paired comparisons use the 766 validation tasks that can be matched across runs (two MBPP descriptions repeat with
-different hidden requirements); intervals are 95% bootstrap intervals over problems (4,000 resamples, seed 7).
+different hidden requirements). Every interval and p-value in the paper comes from the R scripts in `stats/`: 95%
+bootstrap intervals over problems (4,000 resamples, seed 7) and exact McNemar tests.
 
 | Paper | Key |
 |---|---|
 | Abstract, Fig. 1 (bottom), Sec. IV: organizer scores of our five versions (65.97 ... 78.07) | `official` (pr 12, by commit) |
 | Abstract, Table I, Sec. V-A: hidden-test TDS, Pass@1, nDCG and rank of each entry, 17 ranked of 24 | `hidden_test`, `derived.hidden_*` |
-| Sec. V-A: rho = -0.57, exact p = 0.018, mean nDCG 8.9% vs 24.7% | printed by `leaderboard_correlation.py` |
+| Sec. V-A: rho = -0.57, exact p = 0.018, mean nDCG 8.9% vs 24.7% | `stats/leaderboard_correlation_RESULTS.txt` |
 | Abstract: 11.25 points on HumanEval | `val_paired` "v14b-v9 HumanEval" |
 | Abstract, Sec. VI: pass rates by number of hidden requirements | `final_entry.val_ours.by_hidden`; organizers' run: `derived.organizers_brb_pass_hiding_3_plus` |
 | Sec. II: 314 tasks with a signature, 192 hiding nothing | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden` |
 | Sec. III: 576 of 753 read-backs with a call | `derived.urb_readbacks_with_call`, `derived.urb_readbacks` |
 | Sec. IV: 12.60, 0.25, 4.74, 5.36 points between versions | `derived` |
 | Sec. IV, Fig. 1 (bottom): 291 vs 301 of 456; 67.3% vs 87.6% | `history` (`pass_no_def_line`), `derived.grb_pass_*` |
-| Sec. IV: 697 training tasks, +5.65 [3.37, 8.26], 55 won, 14 lost | `v16_train_paired` "N-GRB_R all" |
-| Sec. IV: 714 and 750 of 1,042; 309 and 334 of 623; +3.85 [0.92, 7.71] | `final_entry.train_1042`, `final_entry.mbpp89`, `final_entry.mbpp89_paired` |
+| Sec. IV: 697 training tasks, +5.65 [3.32, 8.34], 55 won, 14 lost | `stats/paired_tests_RESULTS.txt` (`urb_vs_grb_train`) |
+| Sec. IV: 714 and 750 of 1,042; 309 and 334 of 623; +3.85 [0.92, 7.55] | `final_entry.train_1042`, `final_entry.mbpp89`; interval: `stats/paired_tests_RESULTS.txt` |
 | Sec. IV, Fig. 1 (bottom): 42 of 158 failures end in a TypeError | `final_entry.urb_replay_failures` |
 | Sec. V-B: our runs 1.00 to 1.62 points above the organizers' | `derived.our_runs_above_official_pts` |
 | Sec. V-B: 4.27 and 2.77 between identical runs | `replicates` |
-| Sec. V-B, Table II: paired differences | `val_paired`, `fresh_paired`, `v16_val_paired`, `draft_split`, `fig2` |
-| Sec. V-B: held-out 422 tasks, 69.86 / 60.07 / 61.89, coding rules off -1.01 | `fresh_same_rows`, `fresh_paired` |
+| Table II, Sec. IV, Sec. V-B: paired differences, intervals, W/L, p | `stats/paired_tests_RESULTS.txt` (data in `data/paired/`) |
+| Sec. V-B: held-out 422 tasks, 69.86 / 60.07 / 61.89; coding rules off lowers GRB by 1.01 [-3.28, 5.20] | `fresh_same_rows`; interval: `stats/paired_tests_RESULTS.txt` |
 | Sec. VI: 629 passes, 22 of 141 TypeError failures | `final_entry.val_ours` |
 | Sec. VI: 140 of 179 failures that no program passes | `after_answer.val` (179 = all labels except `unreliable`) |
 
@@ -190,8 +196,3 @@ Font License 1.1.
   and V.-H. Le), used only to measure the difference between runs of identical code.
 - `data/official_runs.jsonl` is the text of the organizers' public run comments on the pull requests.
 - Everything here is under the MIT licence in `LICENSE`.
-
-## Citation
-
-Md Zahidul Haque, Saima Afrin, and Antonio Mastropaolo. Does One Question Suffice? Single-Turn Clarification for
-Underspecified Code Generation. ICSE 2027 Competition Track.
