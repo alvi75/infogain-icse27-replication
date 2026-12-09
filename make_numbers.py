@@ -17,12 +17,24 @@ CH = os.environ.get("CLARIFY_REPO") or os.path.join(HERE, "..", "clarification-c
 W = math.log(10) / math.log(11)  # TDS of a pass after one question
 
 VAL = {
-    "v9": "runs/openai/v8/val_v9",
-    "v13": "runs/openai/v10/val_v13",
-    "v14": "runs/openai/v10/val_v14",
-    "v14b": "runs/openai/v10/val_v14b",
+    "v9": "runs/validation/1_TRQ",
+    "v13": "runs/validation/2_RBA",
+    "v14": "runs/validation/other_versions/v14",
+    "v14b": "runs/validation/3_GRB",
 }
-FRESH = {k: f"runs/openai/v10/f15m_{k}" for k in ("v9", "v13", "v14b", "v14b_norules")}
+FRESH = {
+    "v9": "runs/training_grb_vs_trq/1_TRQ",
+    "v13": "runs/training_grb_vs_trq/2_RBA",
+    "v14b": "runs/training_grb_vs_trq/3_GRB",
+    "v14b_norules": "runs/training_grb_vs_trq/3_GRB_no_coding_rules",
+}
+# same code run twice on 382 validation tasks: a draft of ours and ContrastiveClarifier
+REPEATS = {
+    "disc_v10_r1": "runs/repeat_runs/infogain_draft_run1",
+    "disc_v10_r2": "runs/repeat_runs/infogain_draft_run2",
+    "disc_dinh_r1": "runs/repeat_runs/contrastive_clarifier_run1",
+    "disc_dinh_r2": "runs/repeat_runs/contrastive_clarifier_run2",
+}
 DEF = re.compile(r"\bdef\s+\w+\s*\(")
 
 
@@ -135,16 +147,16 @@ def raw_metrics(base):
 
 
 HISTORY = {
-    "v1": "runs/openai/v1_val/val_infogain",
-    "v2": "runs/openai/val_infogain_v2",
-    "v5": "runs/openai/val_infogain_v5",
-    "v6a": "runs/openai/v7/val_v6a",
-    "v7": "runs/openai/v7/val_v7",
-    "v8": "runs/openai/v8/val_v8",
-    "v9": "runs/openai/v8/val_v9",
-    "v13": "runs/openai/v10/val_v13",
-    "v14": "runs/openai/v10/val_v14",
-    "v14b": "runs/openai/v10/val_v14b",
+    "v1": "runs/validation/other_versions/v1",
+    "v2": "runs/validation/other_versions/v2",
+    "v5": "runs/validation/other_versions/v5",
+    "v6a": "runs/validation/other_versions/v6a",
+    "v7": "runs/validation/other_versions/v7",
+    "v8": "runs/validation/other_versions/v8",
+    "v9": "runs/validation/1_TRQ",
+    "v13": "runs/validation/2_RBA",
+    "v14": "runs/validation/other_versions/v14",
+    "v14b": "runs/validation/3_GRB",
 }
 
 
@@ -198,11 +210,11 @@ def traces(path):
 
 # URB (v16) on validation is a replay of GRB's second run (grb_val): only the question onward differs
 V16 = {
-    "v16_val": "runs/openai/v15/nodefv16_val",
-    "grb_val_rec": "runs/openai/v15/grb_val",
-    "N_train": "runs/openai/v15/nodef_test80",
-    "GRB_R_train": "runs/openai/v15/grbr_test80",
-    "GRB_train": "runs/openai/v15/grb_test80",
+    "v16_val": "runs/validation/4_URB",
+    "grb_val_rec": "runs/validation/3_GRB_second_run",
+    "N_train": "runs/training_urb_vs_grb/4_URB",
+    "GRB_R_train": "runs/training_urb_vs_grb/3_GRB_replay",
+    "GRB_train": "runs/training_urb_vs_grb/3_GRB",
 }
 
 
@@ -339,12 +351,12 @@ def add_v16(N, val, keys):
 
 # final entry 51191e8 = BRB + call fitting, here applied to stored programs
 FINAL = {
-    "urb_train": "runs/openai/v15/v16f2_v17fresh",  # URB on 1,042 training tasks
-    "brb_train": "runs/openai/v15/v17r2_v17fresh",  # BRB (b5964f1) replayed on the same tasks
-    "final_train": "runs/openai/v18/v17r2_v17fresh_v18d",  # BRB's programs with 51191e8's fitting
-    "mbpp90_base": "runs/openai/v18/v18c_mbpp90_base",  # 630 tasks, 90 MBPP problems, no fitting
-    "mbpp90_final": "runs/openai/v18/v18c_mbpp90_v18d",  # same programs with 51191e8's fitting
-    "val_ours": "runs/openai/v18/v18d_val_merged",  # our validation run of 51191e8 (report only)
+    "urb_train": "runs/training_brb_settings/4_URB",  # URB on 1,042 training tasks
+    "brb_train": "runs/training_brb_settings/5_BRB_before_call_fitting",  # BRB (b5964f1) replayed on the same tasks
+    "final_train": "runs/training_brb_settings/5_BRB",  # BRB's programs with 51191e8's fitting
+    "mbpp90_base": "runs/training_call_fitting/5_BRB_without_call_fitting",  # 630 tasks, 90 MBPP problems, no fitting
+    "mbpp90_final": "runs/training_call_fitting/5_BRB",  # same programs with 51191e8's fitting
+    "val_ours": "runs/validation/5_BRB",  # our validation run of 51191e8 (report only)
 }
 
 
@@ -632,7 +644,7 @@ def add_v14(N, val, keys):
 
     V14 = sys.modules[_load_clarification_algorithm(f"{R}/dev/infogain_v14.py").__module__]
     deleted = set()
-    for t in traces("runs/traces/v10_val_v14"):
+    for t in traces("runs/traces/v14_validation"):
         for c in t.get("calls", []):
             p, r = str(c.get("prompt", "")), str(c.get("response", ""))
             if "Delete whole" in p and not r.strip().upper().startswith("UNCHANGED"):
@@ -641,7 +653,7 @@ def add_v14(N, val, keys):
     dk = [k for k in keys if k[1] in deleted]
     N["v14_deletion_rows"] = {v: sum(val[v][k]["ok"] for k in dk) for v in ("v9", "v13", "v14", "v14b")}
     confirmed = set()
-    for t in traces("runs/traces/v10_val_v14"):
+    for t in traces("runs/traces/v14_validation"):
         for c in t.get("calls", []):
             if "accept that exact result" in str(c.get("prompt", "")):
                 if str(c.get("response", "")).strip().upper().startswith("YES"):
@@ -709,7 +721,7 @@ def build():
     }
     N["yes_answers"] = {v: sum(bool(yes.match(val[v][k]["answer"] or "")) for k in keys) for v in val}
 
-    tr = traces("runs/traces/v10_val_v14b")
+    tr = traces("runs/traces/3_GRB_validation")
     secs = sorted(t.get("seconds") or 0 for t in tr)
     llm = [sum(c.get("call") == "llm" for c in t["calls"]) for t in tr]
     ex = Counter(sum(c.get("call") == "exec" for c in t["calls"]) for t in tr)
@@ -799,7 +811,7 @@ def build():
     # same code run twice on the same 382 validation tasks
     N["replicates"] = {}
     for a, b in (("disc_v10_r1", "disc_v10_r2"), ("disc_dinh_r1", "disc_dinh_r2")):
-        A, B = load(f"runs/openai/v10/{a}"), load(f"runs/openai/v10/{b}")
+        A, B = load(REPEATS[a]), load(REPEATS[b])
         ks = sorted(set(A) & set(B))
         d = [B[k]["tds"] - A[k]["tds"] for k in ks]
         mean = sum(d) / len(d)
@@ -812,8 +824,9 @@ def build():
 
     # held-out HumanEval rows both versions ran after the outage
     late = {
-        v: {json.loads(line)["prompt"].rstrip() for line in open(f"{R}/runs/openai/v10/f15r_{v}.jsonl")}
-        for v in ("v9", "v14b")
+        v: {json.loads(line)["prompt"].rstrip() for line in open(f"{R}/{path}.jsonl")}
+        for v, path in (("v9", "runs/training_grb_vs_trq/rerun_after_outage/1_TRQ"),
+                        ("v14b", "runs/training_grb_vs_trq/rerun_after_outage/3_GRB"))
     }
     both_late = [k for k in fhe if k[1] in late["v9"] and k[1] in late["v14b"]]
     N["fresh_paired"]["v14b-v9 HumanEval both rerun"] = paired(fr["v14b"], fr["v9"], both_late)

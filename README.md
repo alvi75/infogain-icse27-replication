@@ -24,6 +24,22 @@ requirements.
 
 ---
 
+## The five versions
+
+We submitted five versions to the challenge, in this order. Scores are the organizers' validation TDS; only the
+final entry ran on the hidden test (75.43%). Each version's code is the file the organizers ran, and its runs are
+named after it in [`runs/`](runs) (see [`runs/README.md`](runs/README.md)).
+
+| # | Version | Commit | What it changed | Validation TDS | Code |
+|--:|:--|:--|:--|--:|:--|
+| 1 | Two-Reader Question (TRQ) | [2e6cba6](https://github.com/serval-uni-lu/clarification-competition/pull/12/commits/2e6cba637b8c1530eefc7d7b8d04fcfda5655e64) | Asks the user to choose between competing interpretations, using disagreements between drafts | 65.97% | [`infogain_trq.py`](entry/1-TRQ-2e6cba6/infogain_trq.py) |
+| 2 | Read-Back with Alternative (RBA) | [143337e](https://github.com/serval-uni-lu/clarification-competition/pull/12/commits/143337e738a056f9e246aecaeb859f11f86d25c5) | Describes the leading draft and offers one alternative; adds coding rules and repair attempts | 66.22% | [`infogain_rba.py`](entry/2-RBA-143337e/infogain_rba.py) |
+| 3 | Gated Read-Back (GRB) | [8616a47](https://github.com/serval-uni-lu/clarification-competition/pull/12/commits/8616a4713d29d0053c6e82c4afce7ec528e32d3b) | Describes the draft when the task gives a signature, otherwise asks how to call the function | 70.96% | [`infogain_grb.py`](entry/3-GRB-8616a47/infogain_grb.py) |
+| 4 | Ungated Read-Back (URB) | [a67cd14](https://github.com/serval-uni-lu/clarification-competition/pull/12/commits/a67cd14d56e108692780fd0fb463b5572ef85ef0) | Describes the draft with or without a signature | 76.32% | [`infogain_urb.py`](entry/4-URB-a67cd14/infogain_urb.py) |
+| 5 | Broad Read-Back (BRB), final entry | [51191e8](https://github.com/serval-uni-lu/clarification-competition/pull/12/commits/51191e85a273b82490a2fa9cdd0ff25689a4ca3d) | Adds call fitting and nine settings informed by validation failures | 78.07% | [`infogain_brb.py`](entry/5-BRB-51191e8/infogain_brb.py) |
+
+---
+
 ## Figures
 
 ### Fig. 1: the final entry on one task, and our five versions
@@ -77,8 +93,8 @@ The last row compares a rerun with the first run of unchanged code. Computed by 
 
 | Path | What it is |
 |:--|:--|
-| `entry/<version>-<commit>/infogain.py` | The five submitted versions of the entry (Fig. 1, bottom) |
-| `runs/` | Our run files: generations, results and evaluation logs for every run the paper uses, and the traces of GRB's first validation run |
+| `entry/<n>-<version>-<commit>/infogain_<version>.py` | The five submitted versions of the entry, in order (Fig. 1, bottom) |
+| `runs/` | Our run files, named by version: generations, results and evaluation logs for every run the paper uses, and the traces of GRB's first validation run. [`runs/README.md`](runs/README.md) says what each one is |
 | `data/numbers.json` | Every number in the paper, as written by `make_numbers.py` |
 | `data/labels/` | Our hand labels of GRB's wins and losses against TRQ on validation HumanEval tasks (57 of the 58 wins, one on HumanEval/6 is unlabelled, and all 17 losses) and of failures on validation and training tasks |
 | `data/official_runs.jsonl` | The text of the organizers' public run comments on the pull requests (scores per commit) |
@@ -130,7 +146,7 @@ run file repeats the description of every task it ran (see Data and licences).
 ## Where each number comes from
 
 Keys are in `data/numbers.json`. Versions: TRQ = Two-Reader Question, RBA = Read-Back with Alternative, GRB = Gated
-Read-Back, URB = Ungated Read-Back, BRB = Broad Read-Back. Run names in the keys: v9 = TRQ, v13 = RBA, v14b = GRB,
+Read-Back, URB = Ungated Read-Back, BRB = Broad Read-Back. Run names in the keys are our development numbers (the run files are named by version instead): v9 = TRQ, v13 = RBA, v14b = GRB,
 v16 = URB, v14b_rec = GRB's second validation run; the final entry BRB is under `final_entry`, and v14 is an intermediate version the paper does not describe.
 Paired comparisons use the 766 validation tasks that can be matched across runs (two MBPP descriptions repeat with
 different hidden requirements). Every interval and p-value in the paper comes from the R scripts in `stats/`: 95%
@@ -149,7 +165,7 @@ bootstrap intervals over problems (4,000 resamples, seed 7) and exact McNemar te
 | Sec. III-B: 42 of 158 failures raise a TypeError | `final_entry.urb_replay_failures` |
 | Sec. III-B: 714 and 750 of 1,042; 630 MBPP tasks, seven left out; 309 and 334 of 623; +3.85 [0.92, 7.55] | `final_entry.train_1042`, `final_entry.mbpp90`, `final_entry.mbpp89`; interval: `stats/paired_tests_RESULTS.txt` (`callfit_vs_none_mbpp_train`) |
 | Sec. III-C: 314 tasks with a signature, 192 hiding nothing, 766 paired tasks | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden`, `stats/paired_tests_RESULTS.txt` |
-| Sec. IV-B, Fig. 1 (top): the HumanEval/40 exchange | `runs/traces/v10_val_v14b/triples_sum_to_zero_e16b95666b.json` |
+| Sec. IV-B, Fig. 1 (top): the HumanEval/40 exchange | `runs/traces/3_GRB_validation/triples_sum_to_zero_e16b95666b.json` |
 | Sec. IV-B: 261 tasks, +11.41 [6.23, 16.75]; 416 MBPP tasks, +0.69; 766 tasks, +5.52 [2.50, 8.60] | `stats/paired_tests_RESULTS.txt` |
 | Sec. IV-B: 286 variants of 25 training problems, +11.08; +10.44 on the 138 rerun in both arms; coding rules off lowers GRB by 1.01 [-3.28, 5.20] | `stats/paired_tests_RESULTS.txt` (`grb_vs_trq_train_humaneval`, `grb_vs_grb_norules_train_humaneval`); `fresh_paired` "v14b-v9 HumanEval both rerun" |
 | Sec. IV-B: 140 of 179 failures that no program passes | `after_answer.val` (179 = all labels except `unreliable`) |
@@ -161,7 +177,7 @@ Not computed by the script:
 - Hidden-test values are the organizers' means over their runs. The per-task hidden-test log the organizers shared
   with participants is private test data and is not included; the numbers taken from it (Sec. IV-A: 1,414 tasks,
   90.5% HumanEval-style) are under `hidden_log` in the shipped `data/numbers.json`.
-- Time limits (Sec. III-A): 2 s per call and 15 s per sandbox run (`entry/BRB-51191e8/infogain.py`).
+- Time limits (Sec. III-A): 2 s per call and 15 s per sandbox run (`entry/5-BRB-51191e8/infogain_brb.py`).
 - The 3-point target RBA missed (Sec. III-B) is stated in the pull request description at commit 143337e.
 - Which entries fit calls (Table I) comes from reading each entry's code in the challenge repository; the most
   questions per task, from the organizers' run settings there.
@@ -171,9 +187,11 @@ Not computed by the script:
 
 ## Running the entry
 
-Each `entry/<version>/infogain.py` is `clarify/algorithms/infogain.py` at the given commit of our
-[pull request](https://github.com/serval-uni-lu/clarification-competition/pull/12). Copy it into a clone of that repository and run it with the repository's own instructions
-(`generate_responses.py`, then `evaluate_responses.py`), with GPT-4.1-mini and the default budget of one question.
+Each `entry/<n>-<version>-<commit>/infogain_<version>.py` is `clarify/algorithms/infogain.py` at the given commit
+of our [pull request](https://github.com/serval-uni-lu/clarification-competition/pull/12), byte for byte; only the
+file name is ours. In a clone of that repository, give its path to `generate_responses.py` and then run
+`evaluate_responses.py`, as the repository's instructions say, with GPT-4.1-mini and the default budget of one
+question.
 Runs need an API key of your own; none is included here.
 
 ---
@@ -191,10 +209,10 @@ Font License 1.1. Microsoft's licence text for the icons is in `LICENSES/fluentu
 ## Data and licences
 
 - Run files under `runs/` are ours: the entry's versions run through the organizers' harness, most of them with our
-  wrappers that log each call or replay recorded model outputs (not included). `runs/openai/v10/disc_dinh_r1*` and
-  `disc_dinh_r2*` are two of our runs of another entry, ContrastiveClarifier (pull request 9, by Dinh, T. T. Le,
+  wrappers that log each call or replay recorded model outputs (not included). `runs/repeat_runs/contrastive_clarifier_run1*` and
+  `contrastive_clarifier_run2*` are two of our runs of another entry, ContrastiveClarifier (pull request 9, by Dinh, T. T. Le,
   and V.-H. Le), used only to measure the difference between runs of identical code.
-- `runs/openai/v15/*_test80*` hold 699 training tasks from 80 training problems, used for the URB-against-GRB
+- `runs/training_urb_vs_grb/` holds 699 training tasks from 80 training problems, used for the URB-against-GRB
   replay in Sec. III-B. They are not the hidden test.
 - `data/official_runs.jsonl` is the text of the organizers' public run comments on the pull requests.
 - Our code, scripts, figures, labels, and run outputs are under the MIT licence in `LICENSE`.
