@@ -267,6 +267,8 @@ def add_v16(N, val, keys):
     for name in ("all", "HumanEval", "Mbpp"):
         # across runs
         N["v16_val_paired"][f"v16-v9 {name}"] = paired(v16, val["v9"], groups[name])
+        # second GRB run against TRQ: the other HumanEval comparison
+        N["v16_val_paired"][f"v14b_rec-v9 {name}"] = paired(rec, val["v9"], groups[name])
     N["v16_val_same_rows"] = {"v16": summary(v16, ks), "v14b_rec": summary(rec, ks)}
 
     # question kinds and cost

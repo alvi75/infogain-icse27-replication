@@ -2246,6 +2246,18 @@
    "losses": 49,
    "mcnemar_p": 7.58735464360588e-09
   },
+  "v14b_rec-v9 all": {
+   "rows": 766,
+   "problems": 90,
+   "diff_pts": 4.51,
+   "ci_pts": [
+    1.31,
+    7.82
+   ],
+   "wins": 90,
+   "losses": 54,
+   "mcnemar_p": 0.003393884063573226
+  },
   "v16-v9 HumanEval": {
    "rows": 350,
    "problems": 30,
@@ -2258,6 +2270,18 @@
    "losses": 22,
    "mcnemar_p": 2.1806574627155315e-05
   },
+  "v14b_rec-v9 HumanEval": {
+   "rows": 350,
+   "problems": 30,
+   "diff_pts": 8.51,
+   "ci_pts": [
+    4.32,
+    13.12
+   ],
+   "wins": 52,
+   "losses": 21,
+   "mcnemar_p": 0.0003713401159383162
+  },
   "v16-v9 Mbpp": {
    "rows": 416,
    "problems": 60,
@@ -2269,6 +2293,18 @@
    "wins": 64,
    "losses": 27,
    "mcnemar_p": 0.00013216326274489122
+  },
+  "v14b_rec-v9 Mbpp": {
+   "rows": 416,
+   "problems": 60,
+   "diff_pts": 1.15,
+   "ci_pts": [
+    -3.25,
+    5.62
+   ],
+   "wins": 38,
+   "losses": 33,
+   "mcnemar_p": 0.6353076420876662
   }
  },
  "v16_val_same_rows": {
