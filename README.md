@@ -9,18 +9,18 @@ entries on the hidden test.
 
 ## Abstract
 
-Code models often receive task descriptions that are ambiguous, incomplete, or contradictory. The Clarification
-Challenge at ICSE 2027 lets a system clarify them by asking a simulated user, by default one question per task, and
-ranks entries by turn-discounted success (TDS), i.e., the share of tasks solved, discounted per question. We
-describe InfoGain, our entry, from a first version that asked where two developers would write different code to a
-final one that reads its leading draft back to the user for correction, an idea we adopted from two other entries.
-In the organizers' runs, the first version reaches 65.97% TDS on validation. The final entry, which also fits test
-calls to the program's signature with a wrapper the organizers discourage, reaches 78.07% on validation and 75.43%
-on the hidden test, sixth of 17 ranked entries. In our own runs with GPT-4.1-mini, Gated Read-Back, which reads back
-only on tasks with a signature, is 11.25 TDS points above the first version on HumanEval-style tasks. With one
-question, our results suggest that stating what the program does is a stronger question than asking where programs
-differ on HumanEval-style tasks, though not on MBPP-style ones. However, our entry passes fewer than half of the
-validation tasks that hide three or more requirements.
+A natural-language prompt can leave the behavior of a program open to interpretation. If a code model can ask the
+user one question to clarify that behavior, what should it ask? In the Clarification Challenge at the 2027
+International Conference on Software Engineering (ICSE), our initial system, InfoGain, asked a simulated user to
+choose between plausible behaviors. Failed tests and clarification exchanges showed that answering the question could
+leave a mistaken assumption in the code. Drawing on two other entries, we tried *read-back*, describing the draft's
+behavior and inviting a correction. On HumanEval-style validation tasks, one version combined revised coding
+instructions with read-back when the prompt supplied a function signature (name and parameters). In two paired
+comparisons with GPT-4.1-mini, it outscored the initial system by 11.25 and 8.51 points in turn-discounted success
+(TDS), which discounts passing solutions for each question asked. The final system also used read-back without
+signatures and adapted calls to generated functions. It scored 78.07% TDS on validation and 75.43% on the organizers'
+hidden test, sixth among 17 ranked entries. It solved 44 of 121 validation tasks whose prompts omitted at least three
+requirements.
 
 ---
 
@@ -30,12 +30,11 @@ validation tasks that hide three or more requirements.
 
 ![Fig. 1](figures/fig1.png)
 
-Top block: the final entry, Broad Read-Back (BRB), on one task, from a validation run of Gated Read-Back (GRB): the task,
-the read-back and the answer (b), and key lines of the returned code, which passes. Amber marks the draft's guess;
-green marks what the answer settled and the code it produced. The simulated user is GPT-4.1-mini on validation and
-GPT-6-luna on the hidden test. Bottom: our five versions with the organizers' validation scores and the TDS gain over
-the previous version; the test tube marks a probe-based question, the speaking head a read-back, and the puzzle piece
-call fitting; red marks the limit our runs found, which the next version targets. PDF: [`figures/fig1.pdf`](figures/fig1.pdf).
+The top row illustrates the final entry, Broad Read-Back (BRB), using a recorded exchange from Gated Read-Back (GRB)
+on HumanEval/40. Amber marks the initial assumption and green marks the correction. The simulated user is
+GPT-4.1-mini on validation and GPT-6-luna on the hidden test. Bottom: our five versions with the organizers'
+validation scores and the TDS gain over the previous version; a probe-based question (test tube), a read-back
+(speaking head), call fitting (puzzle piece), and the limit the next version targets (red cross). PDF: [`figures/fig1.pdf`](figures/fig1.pdf).
 
 
 ---
@@ -44,8 +43,8 @@ call fitting; red marks the limit our runs found, which the next version targets
 
 ### Table I: hidden-test leaderboard, top seven and the strongest baseline
 
-GPT-4.1-mini as the system, GPT-6-luna as the user, mean of three runs (the organizers' leaderboard). Q: most
-questions per task; fit: a call-fitting wrapper.
+Three-run means from the organizers' leaderboard, GPT-4.1-mini as the system and GPT-6-luna as the user. Q gives
+the maximum questions per task. Fit marks entries that adapt calls to the generated function.
 
 | # | Entry | TDS | Pass@1 | nDCG | Q | fit |
 |--:|:--|--:|--:|--:|:-:|:-:|
@@ -60,16 +59,17 @@ questions per task; fit: a call-fitting wrapper.
 
 ### Table II: paired TDS differences in our runs
 
-Points, one run per arm. CI: 95% interval from 4,000 bootstrap resamples of problems; p: exact McNemar test over
-tasks, bold if p < 0.05. A/A: two runs of identical code; W/L: wins/losses; HE: HumanEval. Computed by `stats/paired_tests.R`.
+TDS difference (Δ, first minus second, in points) and 95% CI from 4,000 bootstrap resamples of problems. W/L counts
+wins and losses for the first listed run. p is the exact McNemar p-value, bold if p < 0.05. HE denotes HumanEval.
+The last row compares a rerun with the first run of unchanged code. Computed by `stats/paired_tests.R`.
 
 | Comparison | Tasks | Δ | 95% CI | W/L | p |
 |:--|--:|--:|:--|--:|--:|
 | GRB − TRQ, validation HE | 350 | +11.25 | [6.62, 15.73] | 58/17 | **<0.001** |
 | GRB − TRQ, validation MBPP | 416 | +0.69 | [−2.99, 4.39] | 31/28 | 0.79 |
-| GRB − TRQ, held-out HE | 286 | +11.08 | [5.39, 17.12] | 47/14 | **<0.001** |
-| URB − GRB, training, pre-registered | 697 | +5.65 | [3.32, 8.34] | 55/14 | **<0.001** |
-| A/A GRB, validation | 766 | −1.00 | [−3.61, 1.55] | 47/55 | 0.49 |
+| GRB − TRQ, training HE | 286 | +11.08 | [5.39, 17.12] | 47/14 | **<0.001** |
+| URB − GRB, training replay | 697 | +5.65 | [3.32, 8.34] | 55/14 | **<0.001** |
+| GRB repeat, validation | 766 | −1.00 | [−3.61, 1.55] | 47/55 | 0.49 |
 
 ---
 
@@ -80,14 +80,14 @@ tasks, bold if p < 0.05. A/A: two runs of identical code; W/L: wins/losses; HE: 
 | `entry/<version>-<commit>/infogain.py` | The five submitted versions of the entry (Fig. 1, bottom) |
 | `runs/` | Our run files: generations, results and evaluation logs for every run the paper uses, and the traces of GRB's first validation run |
 | `data/numbers.json` | Every number in the paper, as written by `make_numbers.py` |
-| `data/labels/` | Our hand labels of wins, losses, and failures on validation and held-out training tasks |
+| `data/labels/` | Our hand labels of GRB's wins and losses against TRQ on validation HumanEval tasks (57 of the 58 wins, one on HumanEval/6 is unlabelled, and all 17 losses) and of failures on validation and training tasks |
 | `data/official_runs.jsonl` | The text of the organizers' public run comments on the pull requests (scores per commit) |
-| `data/v18_fresh_quirk6.txt` | Six training tasks left out of one paired comparison (see `make_numbers.py`) |
+| `data/v18_fresh_quirk6.txt` | The six MBPP problems the lower-case alias was written on. Only Mbpp/770 (seven tasks) is in the 630-task call-fitting sample, so that comparison uses 623 tasks (see `make_numbers.py`) |
 | `data/paired/` | One CSV per paired comparison in the paper: problem, task, and pass and TDS for both arms |
 | `make_numbers.py` | Recomputes the paper's counts, rates and differences from the run files |
 | `export_pairs.py` | Writes `data/paired/` from the same run files, for the R tests |
-| `stats/paired_tests.R` | Bootstrap intervals and exact McNemar tests (Table II, Sec. IV, Sec. V-B); output in `stats/paired_tests_RESULTS.txt` |
-| `stats/leaderboard_correlation.R` | Exact Spearman test of TDS against nDCG across the 17 ranked entries (Sec. V-A); output in `stats/leaderboard_correlation_RESULTS.txt` |
+| `stats/paired_tests.R` | Bootstrap intervals and exact McNemar tests (Table II, Sec. III-B, Sec. IV-B); output in `stats/paired_tests_RESULTS.txt` |
+| `stats/leaderboard_correlation.R` | Exact Spearman test of TDS against nDCG across the 17 ranked entries (Sec. IV-A); output in `stats/leaderboard_correlation_RESULTS.txt` |
 | `figures/` | Fig. 1 (PDF and PNG) |
 | `image_attribution.png` | Sources and licences of the icons and fonts in Fig. 1 |
 | `LICENSES/` | Licence texts of the challenge's data and of the icons in Fig. 1 |
@@ -131,43 +131,41 @@ run file repeats the description of every task it ran (see Data and licences).
 
 Keys are in `data/numbers.json`. Versions: TRQ = Two-Reader Question, RBA = Read-Back with Alternative, GRB = Gated
 Read-Back, URB = Ungated Read-Back, BRB = Broad Read-Back. Run names in the keys: v9 = TRQ, v13 = RBA, v14b = GRB,
-v16 = URB; the final entry BRB is under `final_entry`, and v14 is an intermediate version the paper does not describe.
+v16 = URB, v14b_rec = GRB's second validation run; the final entry BRB is under `final_entry`, and v14 is an intermediate version the paper does not describe.
 Paired comparisons use the 766 validation tasks that can be matched across runs (two MBPP descriptions repeat with
 different hidden requirements). Every interval and p-value in the paper comes from the R scripts in `stats/`: 95%
 bootstrap intervals over problems (4,000 resamples, seed 7) and exact McNemar tests.
 
 | Paper | Key |
 |---|---|
-| Abstract, Fig. 1 (bottom), Sec. IV: organizer scores of our five versions (65.97 ... 78.07) | `official` (pr 12, by commit) |
-| Abstract, Table I, Sec. V-A: hidden-test TDS, Pass@1, nDCG and rank of each entry, 17 ranked of 24 | `hidden_test`, `derived.hidden_*` |
-| Sec. V-A: rho = -0.57, exact p = 0.018, mean nDCG 8.9% vs 24.7% | `stats/leaderboard_correlation_RESULTS.txt` |
-| Abstract: 11.25 points on HumanEval | `val_paired` "v14b-v9 HumanEval" |
-| Abstract, Sec. VI: pass rates by number of hidden requirements | `final_entry.val_ours.by_hidden`; organizers' run: `derived.organizers_brb_pass_hiding_3_plus` |
-| Sec. II: 314 tasks with a signature, 192 hiding nothing | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden` |
-| Sec. III: 576 of 753 read-backs with a call | `derived.urb_readbacks_with_call`, `derived.urb_readbacks` |
-| Sec. IV: TRQ 12.60 points below the best entry then; 0.25, 4.74, 5.36 points between versions | `derived` |
-| Sec. IV, Fig. 1 (bottom): 291 vs 301 of 456; 67.3% vs 87.6% | `history` (`pass_no_def_line`), `derived.grb_pass_*` |
-| Sec. IV: 697 training tasks, +5.65 [3.32, 8.34], 55 won, 14 lost | `stats/paired_tests_RESULTS.txt` (`urb_vs_grb_train`) |
-| Sec. IV: 714 and 750 of 1,042; 309 and 334 of 623; +3.85 [0.92, 7.55] | `final_entry.train_1042`, `final_entry.mbpp89`; interval: `stats/paired_tests_RESULTS.txt` |
-| Sec. IV, Fig. 1 (bottom): 42 of 158 failures end in a TypeError | `final_entry.urb_replay_failures` |
-| Sec. V-B: our runs 1.00 to 1.62 points above the organizers' | `derived.our_runs_above_official_pts` |
-| Sec. V-B: 4.27 and 2.77 between identical runs | `replicates` |
-| Table II, Sec. IV, Sec. V-B: paired differences, intervals, W/L, p | `stats/paired_tests_RESULTS.txt` (data in `data/paired/`) |
-| Sec. V-B: held-out 422 tasks, 69.86 / 60.07 / 61.89; coding rules off lowers GRB by 1.01 [-3.28, 5.20] | `fresh_same_rows`; interval: `stats/paired_tests_RESULTS.txt` |
-| Sec. VI: 629 passes, 22 of 141 TypeError failures | `final_entry.val_ours` |
-| Sec. VI: 140 of 179 failures that no program passes | `after_answer.val` (179 = all labels except `unreliable`) |
+| Abstract, Fig. 1 (bottom), Sec. III-B: organizer scores of our five versions (65.97 ... 78.07) and the gains between them | `official` (pr 12, by commit); gains: differences of consecutive scores (`derived.*_minus_*_pts`) |
+| Abstract, Table I, Sec. IV-A: hidden-test TDS, Pass@1, nDCG and rank of each entry, 17 ranked of 24; 0.13 points above CrossCheck | `hidden_test`, `derived.hidden_*` |
+| Sec. IV-A: rho = -0.57, exact p = 0.018 | `stats/leaderboard_correlation_RESULTS.txt` |
+| Abstract, Sec. IV-B: 11.25 and 8.51 points on HumanEval; 58 and 17 tasks passed by one version only | `stats/paired_tests_RESULTS.txt` (`grb_vs_trq_val_humaneval`); second run: `v16_val_paired` "v14b_rec-v9 HumanEval" |
+| Abstract, Sec. IV-B: 44 of 121 tasks hiding three or more requirements in the organizers' run, 47 of 121 in ours; pass rates by number of hidden requirements | `derived.organizers_brb_pass_hiding_3_plus`, `final_entry.val_ours.by_hidden` |
+| Sec. III-A: 576 of 753 read-backs with a call | `derived.urb_readbacks_with_call`, `derived.urb_readbacks` |
+| Sec. III-B: 291 vs 301 of 456; 87.6% vs 67.3% | `history` (`pass_no_def_line`), `derived.grb_pass_*` |
+| Sec. III-B: 697 training tasks, +5.65 [3.32, 8.34], 55 wins, 14 losses; +10.33 on the 381 without a signature | `stats/paired_tests_RESULTS.txt` (`urb_vs_grb_train`); `v16_train_paired` "N-GRB_R no def line" |
+| Sec. III-B: 42 of 158 failures raise a TypeError | `final_entry.urb_replay_failures` |
+| Sec. III-B: 714 and 750 of 1,042; 630 MBPP tasks, seven left out; 309 and 334 of 623; +3.85 [0.92, 7.55] | `final_entry.train_1042`, `final_entry.mbpp90`, `final_entry.mbpp89`; interval: `stats/paired_tests_RESULTS.txt` (`callfit_vs_none_mbpp_train`) |
+| Sec. III-C: 314 tasks with a signature, 192 hiding nothing, 766 paired tasks | `derived.def_line_tasks`, `final_entry.val_ours.by_hidden`, `stats/paired_tests_RESULTS.txt` |
+| Sec. IV-B, Fig. 1 (top): the HumanEval/40 exchange | `runs/traces/v10_val_v14b/triples_sum_to_zero_e16b95666b.json` |
+| Sec. IV-B: 261 tasks, +11.41 [6.23, 16.75]; 416 MBPP tasks, +0.69; 766 tasks, +5.52 [2.50, 8.60] | `stats/paired_tests_RESULTS.txt` |
+| Sec. IV-B: 286 variants of 25 training problems, +11.08; +10.44 on the 138 rerun in both arms; coding rules off lowers GRB by 1.01 [-3.28, 5.20] | `stats/paired_tests_RESULTS.txt` (`grb_vs_trq_train_humaneval`, `grb_vs_grb_norules_train_humaneval`); `fresh_paired` "v14b-v9 HumanEval both rerun" |
+| Sec. IV-B: 140 of 179 failures that no program passes | `after_answer.val` (179 = all labels except `unreliable`) |
+| Sec. V: 4.27 and 2.77 points between identical runs on 382 tasks | `replicates` |
+| Table II | `stats/paired_tests_RESULTS.txt` (data in `data/paired/`) |
 
 Not computed by the script:
 
 - Hidden-test values are the organizers' means over their runs. The per-task hidden-test log the organizers shared
-  with participants is private test data and is not included; the numbers taken from it (Sec. V-A: 1,414 tasks,
-  90.5% HumanEval-style; Sec. VI: question grades and pass rates) are under `hidden_log` in the shipped
-  `data/numbers.json`.
-- Time limits (Sec. III): 2 s per call and 15 s per sandbox run (`entry/BRB-51191e8/infogain.py`).
-- The 3-point gain required to keep RBA (Sec. IV) is stated in the pull request description at commit 143337e.
+  with participants is private test data and is not included; the numbers taken from it (Sec. IV-A: 1,414 tasks,
+  90.5% HumanEval-style) are under `hidden_log` in the shipped `data/numbers.json`.
+- Time limits (Sec. III-A): 2 s per call and 15 s per sandbox run (`entry/BRB-51191e8/infogain.py`).
+- The 3-point target RBA missed (Sec. III-B) is stated in the pull request description at commit 143337e.
 - Which entries fit calls (Table I) comes from reading each entry's code in the challenge repository; the most
   questions per task, from the organizers' run settings there.
-- The 13 tasks we wrote ourselves to compare four early versions are not included.
+- The 13 tasks we wrote ourselves to compare four early versions (Sec. V) are not included.
 
 ---
 
@@ -197,7 +195,7 @@ Font License 1.1. Microsoft's licence text for the icons is in `LICENSES/fluentu
   `disc_dinh_r2*` are two of our runs of another entry, ContrastiveClarifier (pull request 9, by Dinh, T. T. Le,
   and V.-H. Le), used only to measure the difference between runs of identical code.
 - `runs/openai/v15/*_test80*` hold 699 training tasks from 80 training problems, used for the URB-against-GRB
-  replay in Sec. IV. They are not the hidden test.
+  replay in Sec. III-B. They are not the hidden test.
 - `data/official_runs.jsonl` is the text of the organizers' public run comments on the pull requests.
 - Our code, scripts, figures, labels, and run outputs are under the MIT licence in `LICENSE`.
 - The task descriptions inside the run files come from the challenge's data, under its MIT licence

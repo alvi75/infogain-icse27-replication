@@ -1,4 +1,4 @@
-# Paired tests behind Table II and the intervals quoted in Sections IV and V.
+# Paired tests behind Table II and the intervals quoted in Sections III and IV.
 # Reads data/paired/*.csv (written by export_pairs.py), writes stats/paired_tests_RESULTS.txt.
 # Run from the repository root:  Rscript stats/paired_tests.R
 

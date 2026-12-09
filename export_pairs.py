@@ -20,8 +20,8 @@ WANTED = {
     "grb_vs_trq_val_mbpp": ("val_paired", "v14b-v9 Mbpp"),
     "grb_vs_trq_val_all": ("val_paired", "v14b-v9 all"),
     "grb_vs_trq_val_defline_nosplit": ("draft_split", "v14b-v9 def line no split"),
-    "grb_vs_trq_heldout_humaneval": ("fresh_paired", "v14b-v9 HumanEval"),
-    "grb_vs_grb_norules_heldout_humaneval": ("fresh_paired", "v14b-v14b_norules HumanEval"),
+    "grb_vs_trq_train_humaneval": ("fresh_paired", "v14b-v9 HumanEval"),
+    "grb_vs_grb_norules_train_humaneval": ("fresh_paired", "v14b-v14b_norules HumanEval"),
     "urb_vs_grb_train": ("v16_train_paired", "N-GRB_R all"),
     "grb_rerun_vs_grb_val": ("v16_val_paired", "v14b_rec-v14b all"),
 }

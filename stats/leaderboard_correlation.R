@@ -1,4 +1,4 @@
-# TDS against nDCG across the ranked entries of the hidden-test leaderboard (Section V-A).
+# TDS against nDCG across the ranked entries of the hidden-test leaderboard (Section IV-A).
 # Ranked entries are those above the strongest baseline. Reads the organizers' leaderboard from a clone of the
 # challenge repository (CLARIFY_REPO, default ../clarification-competition), writes
 # stats/leaderboard_correlation_RESULTS.txt. Run from the repository root:  Rscript stats/leaderboard_correlation.R
